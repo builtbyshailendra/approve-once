@@ -1,0 +1,100 @@
+--- a/approvals/schema.sql
++++ b/approvals/schema.sql
+@@ -14,3 +14,19 @@
+   reason       text,
+   outcome      text                    -- what the ops API answered
+ );
++
++-- The database itself refuses to change a decided approval, whoever asks.
++CREATE OR REPLACE FUNCTION approvals_decide_once() RETURNS trigger AS $$
++BEGIN
++  IF OLD.status = 'pending' AND NEW.status <> 'pending' AND NEW.hash <> OLD.hash THEN
++    RAISE EXCEPTION 'the request changed after you saw it' USING ERRCODE = 'AP409';
++  ELSIF OLD.status = 'pending' OR (OLD.status = 'approved' AND NEW.status IN ('executed', 'failed')
++                                   AND (NEW.args, NEW.hash, NEW.decided_by) = (OLD.args, OLD.hash, OLD.decided_by)) THEN
++    RETURN NEW;
++  ELSIF OLD.status IN ('executed', 'failed') AND NEW.status = OLD.status THEN
++    RETURN NEW;  -- a recovery reporting the same result again
++  END IF;
++  RAISE EXCEPTION 'approval % is already %', OLD.id, OLD.status USING ERRCODE = 'AP409';
++END $$ LANGUAGE plpgsql;
++CREATE OR REPLACE TRIGGER approvals_decide_once BEFORE UPDATE ON approvals
++  FOR EACH ROW EXECUTE FUNCTION approvals_decide_once();
+--- a/approvals/service.py
++++ b/approvals/service.py
+@@ -1,9 +1,10 @@
+ """The approval rules. Every change this service makes to an approval happens in this file."""
+ import hashlib
+ import json
+-import uuid
++from contextlib import contextmanager
+ from datetime import datetime, timedelta, timezone
+ 
++import psycopg
+ from psycopg.types.json import Jsonb
+ 
+ from approvals import ops
+@@ -16,6 +17,17 @@
+ 
+ class Conflict(Exception):
+     pass
++
++
++@contextmanager
++def refusals_as_conflicts():
++    """The trigger in schema.sql refuses to change a decided approval. Pass that on as a 409."""
++    try:
++        yield
++    except psycopg.Error as error:
++        if error.sqlstate != "AP409":
++            raise
++        raise Conflict(error.diag.message_primary) from None
+ 
+ 
+ def content_hash(tool: str, args: dict) -> str:
+@@ -34,20 +46,19 @@
+ 
+ def get(approval_id: int) -> dict:
+     with connect() as conn:
++        conn.execute("UPDATE approvals SET status = 'expired' WHERE id = %s AND status = 'pending' AND expires_at <= now()",
++                     (approval_id,))
+         approval = conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
+-        if approval is None:
+-            raise NotFound(f"no approval {approval_id}")
+-        if approval["status"] == "pending" and approval["expires_at"] <= datetime.now(timezone.utc):
+-            conn.execute("UPDATE approvals SET status = 'expired' WHERE id = %s", (approval_id,))
+-            approval["status"] = "expired"
+-        return approval
++    if approval is None:
++        raise NotFound(f"no approval {approval_id}")
++    return approval
+ 
+ 
+ def edit(approval_id: int, args: dict) -> dict:
+     """Change what is being asked for. The hash changes with it."""
+     approval = get(approval_id)
+     _must_be_pending(approval)
+-    with connect() as conn:
++    with refusals_as_conflicts(), connect() as conn:
+         conn.execute("UPDATE approvals SET args = %s, hash = %s WHERE id = %s",
+                      (Jsonb(args), content_hash(approval["tool"], args), approval_id))
+     return get(approval_id)
+@@ -82,14 +93,14 @@
+     _must_be_pending(approval)
+     if approval["hash"] != seen_hash:
+         raise Conflict("the request changed after you saw it; review it again")
+-    with connect() as conn:
+-        conn.execute("UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
+-                     (status, user, reason, approval_id))
++    with refusals_as_conflicts(), connect() as conn:
++        conn.execute("UPDATE approvals SET status = %s, hash = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
++                     (status, seen_hash, user, reason, approval_id))
+ 
+ 
+ def _run(approval_id: int) -> dict:
+     approval = get(approval_id)
+-    worked, output = ops.run(approval["tool"], approval["args"], key=str(uuid.uuid4()))
++    worked, output = ops.run(approval["tool"], approval["args"], key=f"approval-{approval_id}")
+     with connect() as conn:
+         conn.execute("UPDATE approvals SET status = %s, outcome = %s WHERE id = %s",
+                      ("executed" if worked else "failed", output, approval_id))

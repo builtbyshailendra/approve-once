@@ -1,0 +1,27 @@
+--- a/approvals/service.py
++++ b/approvals/service.py
+@@ -1,7 +1,6 @@
+ """The approval rules. Every change this service makes to an approval happens in this file."""
+ import hashlib
+ import json
+-import uuid
+ from datetime import datetime, timedelta, timezone
+ 
+ from psycopg.types.json import Jsonb
+@@ -82,6 +81,7 @@
+     _must_be_pending(approval)
+     if approval["hash"] != seen_hash:
+         raise Conflict("the request changed after you saw it; review it again")
++    _must_be_pending(get(approval_id))  # make sure nobody decided in the meantime
+     with connect() as conn:
+         conn.execute("UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
+                      (status, user, reason, approval_id))
+@@ -89,7 +89,7 @@
+ 
+ def _run(approval_id: int) -> dict:
+     approval = get(approval_id)
+-    worked, output = ops.run(approval["tool"], approval["args"], key=str(uuid.uuid4()))
++    worked, output = ops.run(approval["tool"], approval["args"], key=f"approval-{approval_id}")
+     with connect() as conn:
+         conn.execute("UPDATE approvals SET status = %s, outcome = %s WHERE id = %s",
+                      ("executed" if worked else "failed", output, approval_id))

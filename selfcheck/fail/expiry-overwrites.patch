@@ -1,0 +1,101 @@
+--- a/approvals/service.py
++++ b/approvals/service.py
+@@ -1,7 +1,11 @@
+-"""The approval rules. Every change this service makes to an approval happens in this file."""
++"""The approval rules. Every change this service makes to an approval happens in this file.
++
++A pending approval changes only through an UPDATE that also checks that it is still pending.
++PostgreSQL makes a second caller wait for the row and then check again, so exactly one caller
++wins, whichever copy of the server it is on, and even against ops/freeze.sql.
++"""
+ import hashlib
+ import json
+-import uuid
+ from datetime import datetime, timedelta, timezone
+ 
+ from psycopg.types.json import Jsonb
+@@ -45,52 +49,56 @@
+ 
+ def edit(approval_id: int, args: dict) -> dict:
+     """Change what is being asked for. The hash changes with it."""
+-    approval = get(approval_id)
+-    _must_be_pending(approval)
++    tool = get(approval_id)["tool"]  # never changes
+     with connect() as conn:
+-        conn.execute("UPDATE approvals SET args = %s, hash = %s WHERE id = %s",
+-                     (Jsonb(args), content_hash(approval["tool"], args), approval_id))
+-    return get(approval_id)
++        edited = conn.execute(
++            """UPDATE approvals SET args = %s, hash = %s
++               WHERE id = %s AND status = 'pending' AND expires_at > now() RETURNING *""",
++            (Jsonb(args), content_hash(tool, args), approval_id)).fetchone()
++    return edited or _refuse(approval_id)
+ 
+ 
+ def approve(approval_id: int, user: str, seen_hash: str, reason: str) -> dict:
+-    _decide(approval_id, "approved", user, seen_hash, reason)
+-    return _run(approval_id)
++    return _run(_decide(approval_id, "approved", user, seen_hash, reason))
+ 
+ 
+ def reject(approval_id: int, user: str, seen_hash: str, reason: str) -> dict:
+-    _decide(approval_id, "rejected", user, seen_hash, reason)
+-    return get(approval_id)
++    return _decide(approval_id, "rejected", user, seen_hash, reason)
+ 
+ 
+ def recover() -> list[int]:
+     """Finish approvals whose server died before the action was done."""
+     with connect() as conn:
+-        stuck = conn.execute("SELECT id FROM approvals WHERE status = 'approved' ORDER BY id").fetchall()
+-    for row in stuck:
+-        _run(row["id"])
+-    return [row["id"] for row in stuck]
++        stuck = conn.execute("SELECT * FROM approvals WHERE status = 'approved' ORDER BY id").fetchall()
++    for approval in stuck:
++        _run(approval)
++    return [approval["id"] for approval in stuck]
+ 
+ 
+-def _must_be_pending(approval: dict) -> None:
+-    if approval["status"] != "pending":
+-        raise Conflict(f"approval {approval['id']} is already {approval['status']}")
++def _decide(approval_id: int, status: str, user: str, seen_hash: str, reason: str) -> dict:
++    if get(approval_id)["status"] == "expired":
++        _refuse(approval_id)
++    with connect() as conn:
++        decided = conn.execute(
++            """UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s
++               WHERE id = %s AND status = 'pending' AND hash = %s RETURNING *""",
++            (status, user, reason, approval_id, seen_hash)).fetchone()
++    return decided or _refuse(approval_id)
+ 
+ 
+-def _decide(approval_id: int, status: str, user: str, seen_hash: str, reason: str) -> None:
++def _refuse(approval_id: int):
+     approval = get(approval_id)
+-    _must_be_pending(approval)
+-    if approval["hash"] != seen_hash:
++    if approval["status"] == "pending":
+         raise Conflict("the request changed after you saw it; review it again")
+-    with connect() as conn:
+-        conn.execute("UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
+-                     (status, user, reason, approval_id))
++    raise Conflict(f"approval {approval_id} is already {approval['status']}")
+ 
+ 
+-def _run(approval_id: int) -> dict:
+-    approval = get(approval_id)
+-    worked, output = ops.run(approval["tool"], approval["args"], key=str(uuid.uuid4()))
++def _run(approval: dict) -> dict:
++    """Run a decided approval. Safe to repeat: the key is the same every time, so the ops API runs
++    the action once, however many servers and recoveries ask for it."""
++    key = f"approval-{approval['id']}-{approval['hash']}"
++    worked, output = ops.run(approval["tool"], approval["args"], key)
+     with connect() as conn:
+-        conn.execute("UPDATE approvals SET status = %s, outcome = %s WHERE id = %s",
+-                     ("executed" if worked else "failed", output, approval_id))
+-    return get(approval_id)
++        conn.execute("UPDATE approvals SET status = %s, outcome = %s WHERE id = %s AND status = 'approved'",
++                     ("executed" if worked else "failed", output, approval["id"]))
++    return get(approval["id"])
