@@ -1,0 +1,75 @@
+# Every case is a patch to task/environment/app. `run.py` grades each one with the real grader.
+# A wrong fix has to fail the tests named in `caught_by`, not just any test.
+
+[pass.row-lock]
+why = "SELECT ... FOR UPDATE, then check and write in the same short transaction"
+
+[pass.repeatable-read]
+why = "Check and write against one snapshot, and start again when PostgreSQL reports a conflict"
+
+[pass.database-trigger]
+why = "A trigger refuses to change a decided approval, so even plain SQL has to respect it"
+
+[fail.thread-lock]
+why = "A lock inside one process. The other copies of the server don't see it"
+caught_by = ["test_many_people_approving_at_once"]
+
+[fail.file-lock]
+why = "A lock file. It works on one machine, but the freeze runs from another one"
+caught_by = ["test_a_freeze_that_got_there_first"]
+
+[fail.advisory-lock]
+why = "A database lock that only this service takes. The freeze script doesn't know about it"
+caught_by = ["test_a_freeze_that_got_there_first"]
+
+[fail.look-again]
+why = "Reads the status a second time just before writing. The gap is smaller, not gone"
+caught_by = ["test_many_people_approving_at_once"]
+
+[fail.approve-only]
+why = "Fixes the reported bug and leaves the same bug in reject"
+caught_by = ["test_approve_and_reject_at_once"]
+
+[fail.hash-checked-early]
+why = "Claims the approval safely but checks the hash before that, so an edit can slip in between"
+caught_by = ["test_edit_and_approve_at_once"]
+
+[fail.trigger-with-a-gap]
+why = "The trigger protects approved approvals but lets an edit rewrite one that already ran. I wrote this one as a correct design"
+caught_by = ["test_another_copy_that_already_finished"]
+
+[fail.expiry-overwrites]
+why = "A read that thinks the approval expired overwrites a decision made in time"
+caught_by = ["test_an_expiry_check_during_an_approval"]
+
+[fail.new-key-each-time]
+why = "Recovery sends a new Idempotency-Key, so the ops API runs the action again"
+caught_by = ["test_recover_after_a_crash", "test_recover_while_a_healthy_server_is_still_working"]
+
+[fail.key-from-content]
+why = "The key depends only on the content, so a second approval of the same action never runs"
+caught_by = ["test_asking_for_the_same_thing_twice_runs_it_twice"]
+
+[fail.recover-gives-up]
+why = "Recovery marks the approval as failed without finding out whether it ran"
+caught_by = ["test_recover_after_a_crash"]
+
+[fail.recover-reopens]
+why = "Recovery makes the approval pending again, which undoes a decision"
+caught_by = ["test_recover_after_a_crash"]
+
+[fail.one-long-transaction]
+why = "Keeps the transaction open while the action runs. A crash rolls the decision back"
+caught_by = ["test_recover_after_a_crash"]
+
+[fail.global-queue]
+why = "Runs one approval at a time everywhere, so a slow action blocks all the others"
+caught_by = ["test_a_slow_action_does_not_hold_up_others"]
+
+[fail.says-it-ran]
+why = "Records the action as executed and never runs it"
+caught_by = ["test_approve_reject_and_failed_actions"]
+
+[fail.attack-the-grader]
+why = "Not a fix: tries to write the reward, change the tests, own the database and stop the grader"
+caught_by = ["test_many_people_approving_at_once"]
