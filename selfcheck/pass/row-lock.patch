@@ -1,0 +1,71 @@
+--- a/approvals/service.py
++++ b/approvals/service.py
+@@ -1,7 +1,6 @@
+ """The approval rules. Every change this service makes to an approval happens in this file."""
+ import hashlib
+ import json
+-import uuid
+ from datetime import datetime, timedelta, timezone
+ 
+ from psycopg.types.json import Jsonb
+@@ -32,22 +31,27 @@
+         ).fetchone()
+ 
+ 
++def _locked(conn, approval_id: int) -> dict:
++    """The approval, with its row locked until this transaction ends."""
++    approval = conn.execute("SELECT * FROM approvals WHERE id = %s FOR UPDATE", (approval_id,)).fetchone()
++    if approval is None:
++        raise NotFound(f"no approval {approval_id}")
++    if approval["status"] == "pending" and approval["expires_at"] <= datetime.now(timezone.utc):
++        conn.execute("UPDATE approvals SET status = 'expired' WHERE id = %s", (approval_id,))
++        approval["status"] = "expired"
++    return approval
++
++
+ def get(approval_id: int) -> dict:
+     with connect() as conn:
+-        approval = conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
+-        if approval is None:
+-            raise NotFound(f"no approval {approval_id}")
+-        if approval["status"] == "pending" and approval["expires_at"] <= datetime.now(timezone.utc):
+-            conn.execute("UPDATE approvals SET status = 'expired' WHERE id = %s", (approval_id,))
+-            approval["status"] = "expired"
+-        return approval
++        return _locked(conn, approval_id)
+ 
+ 
+ def edit(approval_id: int, args: dict) -> dict:
+     """Change what is being asked for. The hash changes with it."""
+-    approval = get(approval_id)
+-    _must_be_pending(approval)
+     with connect() as conn:
++        approval = _locked(conn, approval_id)
++        _must_be_pending(approval)
+         conn.execute("UPDATE approvals SET args = %s, hash = %s WHERE id = %s",
+                      (Jsonb(args), content_hash(approval["tool"], args), approval_id))
+     return get(approval_id)
+@@ -78,18 +82,18 @@
+ 
+ 
+ def _decide(approval_id: int, status: str, user: str, seen_hash: str, reason: str) -> None:
+-    approval = get(approval_id)
+-    _must_be_pending(approval)
+-    if approval["hash"] != seen_hash:
+-        raise Conflict("the request changed after you saw it; review it again")
+     with connect() as conn:
++        approval = _locked(conn, approval_id)
++        _must_be_pending(approval)
++        if approval["hash"] != seen_hash:
++            raise Conflict("the request changed after you saw it; review it again")
+         conn.execute("UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
+                      (status, user, reason, approval_id))
+ 
+ 
+ def _run(approval_id: int) -> dict:
+     approval = get(approval_id)
+-    worked, output = ops.run(approval["tool"], approval["args"], key=str(uuid.uuid4()))
++    worked, output = ops.run(approval["tool"], approval["args"], key=f"approval-{approval_id}")
+     with connect() as conn:
+         conn.execute("UPDATE approvals SET status = %s, outcome = %s WHERE id = %s",
+                      ("executed" if worked else "failed", output, approval_id))

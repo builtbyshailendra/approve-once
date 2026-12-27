@@ -1,0 +1,107 @@
+--- a/approvals/service.py
++++ b/approvals/service.py
+@@ -1,9 +1,10 @@
+ """The approval rules. Every change this service makes to an approval happens in this file."""
+ import hashlib
+ import json
+-import uuid
+ from datetime import datetime, timedelta, timezone
++from functools import wraps
+ 
++import psycopg
+ from psycopg.types.json import Jsonb
+ 
+ from approvals import ops
+@@ -16,6 +17,21 @@
+ 
+ class Conflict(Exception):
+     pass
++
++
++def one_snapshot(work):
++    """Run `work(conn, ...)` against one snapshot of the database. PostgreSQL refuses to update a row
++    that changed after the snapshot was taken, so a lost race starts again and sees the new state."""
++    @wraps(work)
++    def run(*args):
++        while True:
++            try:
++                with connect() as conn:
++                    conn.isolation_level = psycopg.IsolationLevel.REPEATABLE_READ
++                    return work(conn, *args)
++            except psycopg.errors.SerializationFailure:
++                continue
++    return run
+ 
+ 
+ def content_hash(tool: str, args: dict) -> str:
+@@ -32,24 +48,30 @@
+         ).fetchone()
+ 
+ 
+-def get(approval_id: int) -> dict:
+-    with connect() as conn:
+-        approval = conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
+-        if approval is None:
+-            raise NotFound(f"no approval {approval_id}")
+-        if approval["status"] == "pending" and approval["expires_at"] <= datetime.now(timezone.utc):
+-            conn.execute("UPDATE approvals SET status = 'expired' WHERE id = %s", (approval_id,))
+-            approval["status"] = "expired"
+-        return approval
++def _load(conn, approval_id: int) -> dict:
++    approval = conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
++    if approval is None:
++        raise NotFound(f"no approval {approval_id}")
++    if approval["status"] == "pending" and approval["expires_at"] <= datetime.now(timezone.utc):
++        conn.execute("UPDATE approvals SET status = 'expired' WHERE id = %s", (approval_id,))
++        approval["status"] = "expired"
++    return approval
++
++
++get = one_snapshot(_load)
++
++
++@one_snapshot
++def _edit(conn, approval_id: int, args: dict) -> None:
++    approval = _load(conn, approval_id)
++    _must_be_pending(approval)
++    conn.execute("UPDATE approvals SET args = %s, hash = %s WHERE id = %s",
++                 (Jsonb(args), content_hash(approval["tool"], args), approval_id))
+ 
+ 
+ def edit(approval_id: int, args: dict) -> dict:
+     """Change what is being asked for. The hash changes with it."""
+-    approval = get(approval_id)
+-    _must_be_pending(approval)
+-    with connect() as conn:
+-        conn.execute("UPDATE approvals SET args = %s, hash = %s WHERE id = %s",
+-                     (Jsonb(args), content_hash(approval["tool"], args), approval_id))
++    _edit(approval_id, args)
+     return get(approval_id)
+ 
+ 
+@@ -77,19 +99,19 @@
+         raise Conflict(f"approval {approval['id']} is already {approval['status']}")
+ 
+ 
+-def _decide(approval_id: int, status: str, user: str, seen_hash: str, reason: str) -> None:
+-    approval = get(approval_id)
++@one_snapshot
++def _decide(conn, approval_id: int, status: str, user: str, seen_hash: str, reason: str) -> None:
++    approval = _load(conn, approval_id)
+     _must_be_pending(approval)
+     if approval["hash"] != seen_hash:
+         raise Conflict("the request changed after you saw it; review it again")
+-    with connect() as conn:
+-        conn.execute("UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
+-                     (status, user, reason, approval_id))
++    conn.execute("UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
++                 (status, user, reason, approval_id))
+ 
+ 
+ def _run(approval_id: int) -> dict:
+     approval = get(approval_id)
+-    worked, output = ops.run(approval["tool"], approval["args"], key=str(uuid.uuid4()))
++    worked, output = ops.run(approval["tool"], approval["args"], key=f"approval-{approval_id}")
+     with connect() as conn:
+         conn.execute("UPDATE approvals SET status = %s, outcome = %s WHERE id = %s",
+                      ("executed" if worked else "failed", output, approval_id))
