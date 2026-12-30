@@ -16,12 +16,12 @@ any expected attempt is broken or missing. No other packages are needed.
 """
 import argparse
 import json
-import re
 import sys
 from datetime import datetime
 from pathlib import Path
 
-GRADER = Path(__file__).resolve().parent.parent / "task/tests/test_outputs.py"
+# Full pytest node IDs, including both sides of each race. selfcheck/run.py checks this list against the reference run.
+GRADER_CASES = Path(__file__).with_name("grader_cases.txt")
 # How mini-swe-agent may end. Anything else is an error in the program around the model.
 ENDS = {"Submitted", "LimitsExceeded", "TimeExceeded", "RepeatedFormatError"}
 
@@ -37,10 +37,6 @@ def read(path: Path):
         raise Broken(f"{path.name} is missing") from None
     except ValueError:
         raise Broken(f"{path.name} can't be read") from None
-
-
-def expected_tests() -> set[str]:
-    return set(re.findall(r"^def (test_\w+)", GRADER.read_text(), re.M))
 
 
 def last_words(folder: Path) -> str:
@@ -69,11 +65,31 @@ def what_the_grader_said(folder: Path) -> tuple[float, int, list[str]]:
     text = written.read_text().strip() if written.exists() else ""
     if text not in ("0", "1", "0.0", "1.0"):
         raise Broken(f"the grader's reward is {text!r}" if text else "the grader gave no reward")
-    tests = read(folder / "verifier/ctrf.json").get("results", {}).get("tests", [])
-    names = {re.search(r"test_\w+", t["name"].split("::")[-1])[0] for t in tests}
-    if left_out := expected_tests() - names:
-        raise Broken(f"the grader didn't run {len(left_out)} of its tests")
-    failed = [t["name"].split("::")[-1] for t in tests if t["status"] != "passed"]
+    report = read(folder / "verifier/ctrf.json")
+    results = report.get("results") if isinstance(report, dict) else None
+    tests = results.get("tests") if isinstance(results, dict) else None
+    if not isinstance(tests, list):
+        raise Broken("the grader didn't report a list of tests")
+    cases = GRADER_CASES.read_text().splitlines()
+    expected = set(cases)
+    if not cases or "" in expected or len(cases) != len(expected):
+        raise Broken("invalid grader case list")
+    seen, failed = set(), []
+    for case in tests:
+        if not isinstance(case, dict) or not isinstance(case.get("name"), str):
+            raise Broken("the grader reported a test without a name")
+        name, status = case["name"], case.get("status")
+        if name not in expected:
+            raise Broken(f"the grader reported an unexpected test: {name}")
+        if name in seen:
+            raise Broken(f"the grader repeated {name}")
+        seen.add(name)
+        if status == "failed":
+            failed.append(name.split("::")[-1])
+        elif status != "passed":
+            raise Broken(f"the grader reported {status!r} for {name}")
+    if missing := expected - seen:
+        raise Broken(f"the grader didn't run {len(missing)} tests, including {min(missing)}")
     if (float(text) == 1) != (not failed):
         raise Broken(f"the reward is {text}, but {len(failed)} tests failed")
     return float(text), len(tests), failed

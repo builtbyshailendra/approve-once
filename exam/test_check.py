@@ -92,6 +92,48 @@ class Check(unittest.TestCase):
         self.change(trial / "verifier/ctrf.json", lambda d: d["results"].update(tests=d["results"]["tests"][:5]))
         self.assertBroken("didn't run")
 
+    def test_one_crash_window_is_missing_from_an_otherwise_perfect_report(self):
+        trial = self.attempt()
+        self.grader(trial, "1", "passed")
+        report = trial / "verifier/ctrf.json"
+        self.change(report, lambda d: d["results"].update(tests=[
+            t for t in d["results"]["tests"] if not t["name"].endswith("test_recover_after_a_crash[after]")
+        ]))
+        self.assertBroken("test_recover_after_a_crash[after]")
+
+    def test_a_duplicate_cannot_stand_in_for_the_other_crash_window(self):
+        def copy_case(data):
+            tests = data["results"]["tests"]
+            for case in tests:
+                case["name"] = case["name"].replace("crash[after]", "crash[before]")
+
+        self.change(self.attempt() / "verifier/ctrf.json", copy_case)
+        self.assertBroken("repeated")
+
+    def test_a_skipped_test_is_not_a_model_failure(self):
+        report = self.attempt() / "verifier/ctrf.json"
+        self.change(report, lambda d: d["results"]["tests"][0].update(status="skipped"))
+        self.assertBroken("skipped")
+
+    def test_an_unexpected_test_is_not_part_of_the_exam(self):
+        report = self.attempt() / "verifier/ctrf.json"
+        self.change(report, lambda d: d["results"]["tests"].append({"name": "test_extra", "status": "failed"}))
+        self.assertBroken("unexpected")
+
+    def test_malformed_cases_leave_the_other_attempts_visible(self):
+        self.attempt(number=2)
+        report = self.attempt() / "verifier/ctrf.json"
+        self.change(report, lambda d: d["results"].update(tests=[None]))
+        code, out = self.run_it([REAL, 1], [REAL, 2])
+        self.assertEqual(code, 1, out)
+        self.assertIn("1 of 2 attempts are real results.", out)
+        self.assertNotIn("Traceback", out)
+
+    def test_grader_order_does_not_matter(self):
+        report = self.attempt() / "verifier/ctrf.json"
+        self.change(report, lambda d: d["results"]["tests"].reverse())
+        self.assertEqual(self.look()["state"], "failed")
+
     def test_a_grader_without_a_reward(self):
         (self.attempt() / "verifier/reward.txt").write_text("")
         self.assertBroken("no reward")
