@@ -1,0 +1,23 @@
+[cut]
+│ ❱ 57 │   │   context_window = agent.model.context_window                     │
+│   58 │   │   messages = agent.messages[:N_PRESERVED_MESSAGES] +              │
+│      agent.messages[self.start :]                                            │
+│   59 │   │   tokens = estimate_context_tokens(messages)                      │
+│   60 │   │   if tokens is None or tokens < self.config.threshold *           │
+│      context_window:                                                         │
+│                                                                              │
+│ /root/.local/share/uv/tools/mini-swe-agent/lib/python3.12/site-packages/mini │
+│ sweagent/models/litellm_model.py:74 in context_window                        │
+│                                                                              │
+│    71 │   │   try:                                                           │
+│    72 │   │   │   return self.config.context_window or                       │
+│       int(litellm.get_model_info(self.config.model_name)["max_input_tokens"] │
+│       )                                                                      │
+│    73 │   │   except Exception as e:                                         │
+│ ❱  74 │   │   │   raise ValueError("Please set `model.context_window`.")     │
+│       from e                                                                 │
+│    75 │                                                                      │
+│    76 │   def _query(self, messages: list[dict[str, str]], **kwargs):        │
+│    77 │   │   try:                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ValueError: Please set `model.context_window`.

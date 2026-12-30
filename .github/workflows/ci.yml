@@ -47,3 +47,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python selfcheck/own_tests.py
+
+  results:
+    name: broken runs of the exam don't count as results
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 exam/test_check.py

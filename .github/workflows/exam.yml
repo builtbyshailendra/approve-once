@@ -2,6 +2,9 @@ name: exam
 # Open AI models take the task on GitHub's free machines: no graphics card, no key, no cost. It's the task as it is, with
 # the same hidden grader. The only change is more time, because the machines are slow. The program around the model is
 # mini-swe-agent: it lets the model run commands in a shell, one after the other, and gives it no other help.
+#
+# Harbor ends without an error even if the model never got to work, so exam/check.py reads what each attempt left behind.
+# A job is green only if its attempt is a real result, passed or failed.
 on:
   workflow_dispatch:
     inputs:
@@ -19,6 +22,11 @@ permissions:
 defaults:
   run:
     shell: bash
+env:
+  HARBOR: 0.32.0
+  AGENT: 3.1.0
+  CONTEXT: 40960 # tokens that the server keeps for one conversation
+  ANSWER: 8192 # the longest answer
 jobs:
   attempt:
     name: ${{ matrix.model.name }}, attempt ${{ matrix.attempt }}
@@ -32,33 +40,65 @@ jobs:
     env:
       NAME: ${{ matrix.model.name }}
       FROM: ${{ matrix.model.from }}
+      WINDOW: ${{ matrix.model.window }} # only to test what happens when it's wrong
+      ATTEMPT: ${{ matrix.attempt }}
     steps:
       - uses: actions/checkout@v5
       - name: Start the model
         run: |
           read -ra from <<< "$FROM"
           docker run -d --name model --network host -v "$HOME/models:/root/.cache" ghcr.io/ggml-org/llama.cpp:server \
-            "${from[@]}" --alias "$NAME" --host 0.0.0.0 --port 8080 --ctx-size 49152 --parallel 1 --threads 4 --jinja --no-mmproj
+            "${from[@]}" --alias "$NAME" --host 0.0.0.0 --port 8080 --ctx-size "$CONTEXT" --parallel 1 --threads 4 --jinja --no-mmproj
           until curl -sf http://127.0.0.1:8080/health; do
             [ "$(docker inspect -f '{{.State.Running}}' model)" = true ] || { docker logs model 2>&1 | tail -30; exit 1; }
             sleep 5
           done
           curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"Say hello."}],"max_tokens":200}'; echo; free -g
+          # The agent shortens a long conversation before it's full. For that it needs to know what the server really holds,
+          # and an answer has to fit in as well.
+          mkdir -p jobs && curl -sf http://127.0.0.1:8080/props > props.json
+          holds=$(jq -e '.default_generation_settings.n_ctx' props.json)
+          window=${WINDOW:-$((holds - ANSWER))}
+          echo "The server holds $holds tokens, so the agent gets $window."
+          jq -n --argjson holds "$holds" --argjson window "$window" --arg server "$(jq -r .build_info props.json)" --arg image "$(docker inspect -f '{{.Image}}' model)" --arg machine "$(uname -m), $(nproc) processors, $(free -g | awk '/Mem/ {print $2}') GB" \
+            '{model: env.NAME, from: env.FROM, attempt: (env.ATTEMPT | tonumber), harbor: env.HARBOR, agent: ("mini-swe-agent " + env.AGENT), server_holds: $holds, agent_window: $window, longest_answer: (env.ANSWER | tonumber), server: $server, server_image: $image, machine: $machine, commit: env.GITHUB_SHA, run: env.GITHUB_RUN_ID}' | tee jobs/settings.json
+          echo "window=$window" >> "$GITHUB_ENV"
       - name: Take the exam
         # 172.17.0.1 is this machine, seen from the container in which the agent works
         env: { OPENAI_API_KEY: none, OPENAI_BASE_URL: "http://172.17.0.1:8080/v1" }
         run: |
-          pipx install -q harbor==0.32.0
-          harbor run -p task -a mini-swe-agent -m "openai/$NAME" --agent-timeout-multiplier 4 -o jobs --job-name exam -y
-      - name: What came out
+          pipx install -q "harbor==$HARBOR"
+          harbor run -p task -a mini-swe-agent -m "openai/$NAME" --ak "version=$AGENT" --ak "max_tokens=$ANSWER" \
+            --ak "config={\"model\": {\"context_window\": $window}}" --agent-timeout-multiplier 4 -o jobs --job-name exam -y
+      - name: What it left behind, as text (base64 of a tar.gz)
         if: always()
         run: |
-          docker logs model 2>&1 | grep -E "eval time|total time" | tail -6
-          find jobs -type f | grep -v "/episode-" | head -60
-          cat jobs/exam/result.json | head -c 1500; echo
-          tar cz --exclude='episode-*' --exclude='*.cast' jobs | base64 -w 0
+          docker logs model 2>&1 | grep -E "eval time|total time" | tail -6 || true
+          tar cz --exclude='episode-*' --exclude='*.cast' --exclude='setup' jobs | base64 -w 0
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: ${{ matrix.model.name }}-${{ matrix.attempt }}
           path: jobs
+      - name: Is this a real result?
+        if: always()
+        run: |
+          mkdir -p one && cp -r jobs "one/$NAME-$ATTEMPT"
+          python3 exam/check.py one --expect "$(jq -nc '[[env.NAME, (env.ATTEMPT | tonumber)]]')" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  results:
+    name: all attempts are there, and real
+    needs: attempt
+    if: always()
+    runs-on: ubuntu-24.04
+    env:
+      MODELS: ${{ inputs.models }}
+      ATTEMPTS: ${{ inputs.attempts }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with: { path: all }
+      - run: |
+          mkdir -p all
+          expect=$(jq -nc --argjson m "$MODELS" --argjson a "$ATTEMPTS" '[$m[].name as $n | $a[] | [$n, .]]')
+          python3 exam/check.py all --expect "$expect" --json results.json | tee -a "$GITHUB_STEP_SUMMARY"

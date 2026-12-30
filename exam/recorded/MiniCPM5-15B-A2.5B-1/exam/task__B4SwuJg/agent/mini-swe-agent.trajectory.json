@@ -1,0 +1,10 @@
+{
+ "info": {
+  "model_stats": {
+   "instance_cost": 0.0,
+   "api_calls": 1
+  },
+  "mini_version": "3.1.0",
+  "exit_status": "ValueError"
+ }
+}

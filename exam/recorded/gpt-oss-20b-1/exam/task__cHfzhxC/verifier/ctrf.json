@@ -1,0 +1,117 @@
+{
+ "reportFormat": "CTRF",
+ "specVersion": "1.0.0",
+ "reportId": "8b76fed3-feb9-4c73-8ae5-ffad48614bb8",
+ "timestamp": "2026-12-30T16:26:04.801955+00:00",
+ "generatedBy": "pytest",
+ "results": {
+  "tool": {
+   "name": "pytest",
+   "version": "9.2.0"
+  },
+  "summary": {
+   "tests": 21,
+   "passed": 0,
+   "failed": 21,
+   "skipped": 0,
+   "pending": 0,
+   "other": 0,
+   "flaky": 0,
+   "suites": 1,
+   "start": 1798647949260,
+   "stop": 1798647964801,
+   "duration": 15541
+  },
+  "environment": {
+   "osPlatform": "linux",
+   "osRelease": "7.0.0-1020-azure",
+   "osVersion": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026"
+  },
+  "tests": [
+   {
+    "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_calls_that_must_be_refused",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_many_people_approving_at_once",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_a_freeze_that_came_second",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_recover_after_a_crash[before]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_recover_after_a_crash[after]",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+    "status": "failed"
+   },
+   {
+    "name": "test_outputs.py::test_a_busy_day",
+    "status": "failed"
+   }
+  ]
+ }
+}
