@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/builtbyshailendra/approve-once/actions/workflows/ci.yml/badge.svg)](https://github.com/builtbyshailendra/approve-once/actions/workflows/ci.yml)
 
-**[Would you merge this?](https://builtbyshailendra.github.io/approve-once/)** Nine repairs of the same bug. Read each one, merge it or send it back, and see what it really did.
+**[Would you merge this?](https://builtbyshailendra.github.io/approve-once/)** Nine repairs of the same bug. All of them pass the service's own tests, and not all of them work. Read each one, merge it or send it back, and see what it really did.
 
 [![A request to roll back to version 213, with six stamps "approved" and six stamps "done"](docs/page.png)](https://builtbyshailendra.github.io/approve-once/)
 
@@ -64,6 +64,7 @@ A grader can be wrong in two ways: it can reject a good solution or accept a bad
 | Check | Result |
 |---|---|
 | Self-check | 21 of 21 cases behave as expected |
+| The service's own 7 tests | all 19 repairs pass them, and so does the broken code |
 | Harbor 0.31.0, oracle agent (reference solution) | reward 1 |
 | Harbor 0.31.0, nop agent (does nothing) | reward 0 |
 | The 4 correct designs, 10 runs each, three at a time on two CPU cores | 40 of 40 pass |
@@ -76,6 +77,7 @@ A grader can be wrong in two ways: it can reject a good solution or accept a bad
 python selfcheck/run.py                       # all 21 cases, about 10 minutes; needs Docker, git and Python 3.11+
 python selfcheck/run.py fail.file-lock        # just one
 python selfcheck/record.py                    # record every design again for the web page, about 10 minutes
+python selfcheck/own_tests.py                 # the service's own tests can't tell the designs apart
 
 pip install harbor==0.31.0
 harbor run -p task -a oracle                  # the reference solution, should score 1

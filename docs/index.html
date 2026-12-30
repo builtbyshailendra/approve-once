@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>approve-once: would you merge this?</title>
-<meta name="description" content="Six people approved a rollback at the same moment, and it ran six times. Here are nine repairs. Some only look right. Which ones would you merge?">
+<meta name="description" content="Six people approved a rollback at the same moment, and it ran six times. Here are nine repairs. All of them pass the tests. Which ones would you merge?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://builtbyshailendra.github.io/approve-once/">
 <meta property="og:title" content="Would you merge this?">
-<meta property="og:description" content="Six people approved a rollback at the same moment, and it ran six times. Here are nine repairs. Some only look right.">
+<meta property="og:description" content="Six people approved a rollback at the same moment, and it ran six times. Here are nine repairs. All of them pass the tests. Not all of them work.">
 <meta property="og:image" content="https://builtbyshailendra.github.io/approve-once/page.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f8df6d'/%3E%3Crect x='4' y='10' width='24' height='13' rx='2.5' fill='none' stroke='%23c8202f' stroke-width='3' transform='rotate(-12 16 16)'/%3E%3C/svg%3E">
@@ -22,7 +22,7 @@
   <div>
     <h1>Would you merge&nbsp;this?</h1>
     <p class="lead">Six people approved a rollback at the same moment. It ran six times.</p>
-    <p>Below are nine repairs, the kind that a coding agent sends you. All of them look right. Not all of them are. Read each one, then merge it or send it back. After that you see what it really did, recorded on real servers.</p>
+    <p>Below are nine repairs, the kind that a coding agent sends you. All of them pass the service's own tests. Not all of them work. Read each one, then merge it or send it back. After that you see what it really did, recorded on real servers.</p>
     <p><a class="start" href="#desk">Read the first one</a></p>
   </div>
   <div class="slip" id="before" aria-hidden="true"></div>
@@ -66,7 +66,7 @@
 
 <section id="all" aria-labelledby="all-title">
   <h2 id="all-title">Every repair, in every moment</h2>
-  <p>There are nineteen repairs in all: four that work, and fifteen that only look like it. Each one had to get through the same nine moments.</p>
+  <p>There are nineteen repairs in all: four that work, and fifteen that only look like it. All of them pass the service's own seven tests, and so does the broken code. These nine moments tell them apart.</p>
   <p id="cover"><button type="button" class="plain">Show me the answers</button></p>
   <div id="answers" hidden>
     <ol id="names"></ol>
@@ -83,7 +83,7 @@
 
 <section aria-labelledby="exam-title" class="words">
   <h2 id="exam-title">An exam for coding agents</h2>
-  <p>The bug is a real one, from one of my own programs. I made an exam out of it, called approve-once. The agent gets the broken service and the five rules, and then a grader that it can't see plays the moments. The nineteen repairs are there to test the grader itself: it has to pass the four good ones and fail all the others, each for its own mistake.</p>
+  <p>The bug is a real one. A test found it in one of my own programs. I made an exam out of it, called approve-once. The agent gets the broken service and the five rules, and then a grader that it can't see plays the moments. The nineteen repairs are there to test the grader itself: it has to pass the four good ones and fail all the others, each for its own mistake.</p>
   <p>At first, one of my four good designs failed one run in eight. The grader was right. I had left a gap, and it's the last of the nine repairs above.</p>
   <p>I wrote the repairs together with an AI assistant. No AI model has taken the exam yet, so I can't say how hard it is for one. To let one try:</p>
   <pre class="shell">pip install harbor==0.31.0

@@ -29,10 +29,10 @@ def build(kind: str, name: str, app: Path) -> None:
 
 
 @contextmanager
-def box(app: Path, *command: str):
-    """A new container of the grader's image with this service in it. The files are copied in, not mounted,
+def box(app: Path, *command: str, image: str = IMAGE):
+    """A new container with this service in it. The files are copied in, not mounted,
     so the grader never changes anything on this machine."""
-    name = subprocess.check_output(["docker", "create", "--network", "none", IMAGE, *command], text=True).strip()
+    name = subprocess.check_output(["docker", "create", "--network", "none", image, *command], text=True).strip()
     try:
         subprocess.run(["docker", "cp", "-q", str(app / "approvals"), f"{name}:/app/approvals"], check=True)
         yield name
