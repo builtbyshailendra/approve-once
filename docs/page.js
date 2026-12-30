@@ -151,9 +151,11 @@ function lay(design, { moment, scroll = true } = {}) {
   open = design;
   const { title, code } = DESIGNS[design];
   $("title").textContent = title;
+  let indent = 0; // a line that is lined up with the end of the one before would leave no room for its text
   $("code").replaceChildren(...code.map(([text, fresh]) => {
     const line = text.trimStart();
-    return el("span", { class: fresh ? "new" : "", style: `--in:${text.length - line.length}` }, line || " ");
+    if (line) indent = Math.min(text.length - line.length, indent + 6);
+    return el("span", { class: fresh ? "new" : "", style: `--in:${indent}` }, line || " ");
   }));
   const answered = reviews.has(design) || uncovered || !QUEUE.includes(design);
   $("rules").hidden = answered;

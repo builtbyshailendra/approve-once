@@ -15,6 +15,7 @@ h2 { font-size: clamp(30px, 3.9vw, 48px); outline: 0; }
 h3 { font-size: 20px; font-weight: 750; line-height: 1.25; margin: 0 0 10px; letter-spacing: -0.01em; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h2:focus-visible { outline: 0; }
 code { font-family: var(--typed); font-size: 1.02em; }
 
 header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; padding: 64px 0 72px; }
