@@ -39,9 +39,11 @@ jobs:
           test "$(cat jobs/nop/*/verifier/reward.txt)" = 0
 
   app:
-    name: the app's own tests pass before the fix
+    name: the app's own tests pass for every design, before and after the fix
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -t approve-once-app task/environment
-      - run: docker run --rm approve-once-app bash -c "dev/start.sh && source dev/env.sh && python -m pytest -q"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python selfcheck/own_tests.py
