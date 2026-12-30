@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>approve-once: would you merge this?</title>
+<meta name="description" content="Six people approved a rollback at the same moment, and it ran six times. Here are nine repairs. Some only look right. Which ones would you merge?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://builtbyshailendra.github.io/approve-once/">
+<meta property="og:title" content="Would you merge this?">
+<meta property="og:description" content="Six people approved a rollback at the same moment, and it ran six times. Here are nine repairs. Some only look right.">
+<meta property="og:image" content="https://builtbyshailendra.github.io/approve-once/page.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f8df6d'/%3E%3Crect x='4' y='10' width='24' height='13' rx='2.5' fill='none' stroke='%23c8202f' stroke-width='3' transform='rotate(-12 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="courier-prime.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true"><filter id="ink" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.2 3.1"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+<header>
+  <div>
+    <h1>Would you merge&nbsp;this?</h1>
+    <p class="lead">Six people approved a rollback at the same moment. It ran six times.</p>
+    <p>Below are nine repairs, the kind that a coding agent sends you. All of them look right. Not all of them are. Read each one, then merge it or send it back. After that you see what it really did, recorded on real servers.</p>
+    <p><a class="start" href="#desk">Read the first one</a></p>
+  </div>
+  <div class="slip" id="before" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="desk" aria-labelledby="title">
+  <nav id="queue" aria-label="The nine repairs"></nav>
+  <h2 id="title" tabindex="-1"></h2>
+  <div class="desk">
+    <div class="listing"><pre id="code"></pre><div id="verdict"></div></div>
+    <div id="act"></div>
+    <div class="right">
+      <div id="rules">
+        <h3>What has to hold</h3>
+        <ol>
+          <li>An approved action runs exactly once, however many people approve it at the same moment.</li>
+          <li>Every request gets one decision, and the record says what really happened.</li>
+          <li>What runs is what the approver saw.</li>
+          <li>If a server dies halfway, <code>recover</code> finishes the job. It can be run more than once.</li>
+          <li>One slow action doesn't hold up the others.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul>
+          <li>Four copies of the server run on different machines. They share one PostgreSQL database.</li>
+          <li>To freeze all changes, the ops team runs a script that writes straight to that database.</li>
+          <li>The ops API carries out each key once. Two calls with the same key are one action.</li>
+          <li>You see the part of the code that matters, with new lines in bold. The rest of each repair is fine.</li>
+        </ul>
+      </div>
+      <div id="proof" hidden>
+        <h3 id="moment"></h3>
+        <div class="slip" id="slip" aria-hidden="true"></div>
+        <p id="outcome" aria-live="polite"></p>
+        <ol id="log"></ol>
+      </div>
+    </div>
+    <div id="moments" hidden></div>
+  </div>
+</section>
+
+<section id="all" aria-labelledby="all-title">
+  <h2 id="all-title">Every repair, in every moment</h2>
+  <p>There are nineteen repairs in all: four that work, and fifteen that only look like it. Each one had to get through the same nine moments.</p>
+  <p id="cover"><button type="button" class="plain">Show me the answers</button></p>
+  <div id="answers" hidden>
+    <ol id="names"></ol>
+    <div class="scroll"><table id="table"></table></div>
+    <p class="key"><span class="bad">✗</span> It breaks there. Press a name or a cross to see it.</p>
+  </div>
+</section>
+
+<section aria-labelledby="how-title" class="words">
+  <h2 id="how-title">No luck involved</h2>
+  <p>If you send calls at the same time and hope that they collide, a wrong repair sometimes gets through. So these moments are set up on purpose. The test holds on to the request's row in the database, sends the calls, waits until PostgreSQL shows them standing in line, and lets go. Whoever decided by what it had read before gets caught, every time.</p>
+  <p>Then it compares three things: what people were told, what the record says, and what really ran. It never looks at how the code is written. For the recordings, the four copies of the server ran as four processes on one machine.</p>
+</section>
+
+<section aria-labelledby="exam-title" class="words">
+  <h2 id="exam-title">An exam for coding agents</h2>
+  <p>The bug is a real one, from one of my own programs. I made an exam out of it, called approve-once. The agent gets the broken service and the five rules, and then a grader that it can't see plays the moments. The nineteen repairs are there to test the grader itself: it has to pass the four good ones and fail all the others, each for its own mistake.</p>
+  <p>At first, one of my four good designs failed one run in eight. The grader was right. I had left a gap, and it's the last of the nine repairs above.</p>
+  <p>I wrote the repairs together with an AI assistant. No AI model has taken the exam yet, so I can't say how hard it is for one. To let one try:</p>
+  <pre class="shell">pip install harbor==0.31.0
+git clone https://github.com/builtbyshailendra/approve-once && cd approve-once
+harbor run -p task -a claude-code -m &lt;model&gt;</pre>
+  <p class="links"><a href="https://github.com/builtbyshailendra/approve-once">Code</a> <a href="https://builtbyshailendra.github.io/">Made by Shailendra Singh</a></p>
+</section>
+</main>
+<script src="recordings.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

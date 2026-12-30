@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+from contextlib import contextmanager
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -18,24 +19,36 @@ TASK = HERE.parent / "task"
 IMAGE = "approve-once-grader"
 
 
+def build(kind: str, name: str, app: Path) -> None:
+    """The service with one design in it."""
+    shutil.copytree(TASK / "environment/app", app)
+    if name == "reference-solution":
+        shutil.copy(TASK / "solution/service.py", app / "approvals/service.py")
+    elif name != "unchanged":
+        subprocess.run(["git", "apply", str(HERE / kind / f"{name}.patch")], cwd=app, check=True)
+
+
+@contextmanager
+def box(app: Path, *command: str):
+    """A new container of the grader's image with this service in it. The files are copied in, not mounted,
+    so the grader never changes anything on this machine."""
+    name = subprocess.check_output(["docker", "create", "--network", "none", IMAGE, *command], text=True).strip()
+    try:
+        subprocess.run(["docker", "cp", "-q", str(app / "approvals"), f"{name}:/app/approvals"], check=True)
+        yield name
+    finally:
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+
+
 def grade(kind: str, name: str) -> tuple[str, set[str], set[str]]:
     """The reward, and the names of the tests that passed and failed."""
     with tempfile.TemporaryDirectory() as folder:
         app, logs = Path(folder, "app"), Path(folder, "logs")
-        shutil.copytree(TASK / "environment/app", app)
+        build(kind, name, app)
         logs.mkdir()
-        if name == "reference-solution":
-            shutil.copy(TASK / "solution/service.py", app / "approvals/service.py")
-        elif name != "unchanged":
-            subprocess.run(["git", "apply", str(HERE / kind / f"{name}.patch")], cwd=app, check=True)
-        # Copied in, not mounted, so the grader never changes files on this machine.
-        box = subprocess.check_output(["docker", "create", "--network", "none", IMAGE, "bash", "/tests/test.sh"], text=True).strip()
-        try:
-            subprocess.run(["docker", "cp", "-q", str(app / "approvals"), f"{box}:/app/approvals"], check=True)
-            subprocess.run(["docker", "start", "-a", box], capture_output=True)
-            subprocess.run(["docker", "cp", "-q", f"{box}:/logs/verifier/.", str(logs)], check=True)
-        finally:
-            subprocess.run(["docker", "rm", "-f", box], capture_output=True)
+        with box(app, "bash", "/tests/test.sh") as started:
+            subprocess.run(["docker", "start", "-a", started], capture_output=True)
+            subprocess.run(["docker", "cp", "-q", f"{started}:/logs/verifier/.", str(logs)], check=True)
         reward = (logs / "reward.txt").read_text().strip()
         report = logs / "ctrf.json"
         tests = json.loads(report.read_text())["results"]["tests"] if report.exists() else []
@@ -46,17 +59,27 @@ def grade(kind: str, name: str) -> tuple[str, set[str], set[str]]:
     return reward, named("passed"), named("failed")
 
 
-def main() -> int:
+def every_case() -> list[tuple[str, str, dict]]:
     cases = tomllib.loads((HERE / "cases.toml").read_text())
-    todo = [("pass", "reference-solution", {}), ("fail", "unchanged", {"caught_by": ["test_many_people_approving_at_once"]})]
-    todo += [(kind, name, case) for kind in ("pass", "fail") for name, case in cases[kind].items()]
-    if wanted := set(sys.argv[1:]):
-        todo = [t for t in todo if f"{t[0]}.{t[1]}" in wanted]
     listed, on_disk = ({f"{k}/{n}" for k in ("pass", "fail") for n in cases[k]},
                        {f"{p.parent.name}/{p.stem}" for p in HERE.glob("*/*.patch")})
     assert listed == on_disk, f"cases.toml and the patches differ: {listed ^ on_disk}"
+    return ([("pass", "reference-solution", {"why": "The UPDATE checks and writes in one step, so only one caller can win"}),
+             ("fail", "unchanged", {"why": "Everybody reads first and writes later. In between, it can change",
+                                    "caught_by": ["test_many_people_approving_at_once"]})]
+            + [(kind, name, case) for kind in ("pass", "fail") for name, case in cases[kind].items()])
 
+
+def build_image() -> None:
     subprocess.run(["docker", "build", "-q", "-t", IMAGE, str(TASK / "tests")], check=True, stdout=subprocess.DEVNULL)
+
+
+def main() -> int:
+    todo = every_case()
+    if wanted := set(sys.argv[1:]):
+        todo = [t for t in todo if f"{t[0]}.{t[1]}" in wanted]
+
+    build_image()
     wrong = 0
     for kind, name, case in todo:
         reward, passed, failed = grade(kind, name)

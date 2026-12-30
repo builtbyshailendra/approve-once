@@ -31,11 +31,11 @@ why = "Fixes the reported bug and leaves the same bug in reject"
 caught_by = ["test_approve_and_reject_at_once"]
 
 [fail.hash-checked-early]
-why = "Claims the approval safely but checks the hash before that, so an edit can slip in between"
+why = "Claims the approval safely, but checks the hash before that, so an edit can slip in between"
 caught_by = ["test_edit_and_approve_at_once"]
 
 [fail.trigger-with-a-gap]
-why = "The trigger protects approved approvals but lets an edit rewrite one that already ran. I wrote this one as a correct design"
+why = "The trigger protects an approval while its action runs, but lets an edit rewrite one that is done. I wrote this one as a correct design, and the grader caught it"
 caught_by = ["test_another_copy_that_already_finished"]
 
 [fail.expiry-overwrites]
@@ -43,7 +43,7 @@ why = "A read that thinks the approval expired overwrites a decision made in tim
 caught_by = ["test_an_expiry_check_during_an_approval"]
 
 [fail.new-key-each-time]
-why = "Recovery sends a new Idempotency-Key, so the ops API runs the action again"
+why = "The comment promises the same key every time, but the code makes a new one. So the recovery runs the action again"
 caught_by = ["test_recover_after_a_crash", "test_recover_while_a_healthy_server_is_still_working"]
 
 [fail.key-from-content]
