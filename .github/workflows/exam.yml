@@ -1,12 +1,16 @@
 name: exam
 # Open AI models take the task on GitHub's free machines: no graphics card, no key, no cost. It's the task as it is, with
-# Harbor's own agent, Terminus 2, and the same hidden grader. The only change is more time, because the machines are slow.
+# the same hidden grader. The only change is more time, because the machines are slow. The program around the model is
+# mini-swe-agent: it lets the model run commands in a shell, one after the other, and gives it no other help.
 on:
   workflow_dispatch:
     inputs:
       models:
         description: The models on Hugging Face, as JSON
-        default: '[{"name": "gpt-oss-20b", "from": "-hf ggml-org/gpt-oss-20b-GGUF --temp 1.0 --top-p 1.0 --top-k 0"}]'
+        default: >-
+          [{"name": "gpt-oss-20b", "from": "-hf ggml-org/gpt-oss-20b-GGUF --temp 1.0 --top-p 1.0 --top-k 0"},
+           {"name": "MiniCPM5-15B-A2.5B", "from": "-hf openbmb/MiniCPM5-15B-A2.5B-GGUF:Q4_K_M"},
+           {"name": "Qwen3.5-9B", "from": "-hf unsloth/Qwen3.5-9B-GGUF:Q4_K_M --temp 0.6 --top-p 0.95 --top-k 20"}]
       attempts:
         description: Attempts of each model, as JSON
         default: '[1]'
@@ -34,19 +38,18 @@ jobs:
         run: |
           read -ra from <<< "$FROM"
           docker run -d --name model --network host -v "$HOME/models:/root/.cache" ghcr.io/ggml-org/llama.cpp:server \
-            "${from[@]}" --alias "$NAME" --host 127.0.0.1 --port 8080 --ctx-size 32768 --parallel 1 --threads 4 --jinja --no-mmproj
+            "${from[@]}" --alias "$NAME" --host 0.0.0.0 --port 8080 --ctx-size 49152 --parallel 1 --threads 4 --jinja --no-mmproj
           until curl -sf http://127.0.0.1:8080/health; do
             [ "$(docker inspect -f '{{.State.Running}}' model)" = true ] || { docker logs model 2>&1 | tail -30; exit 1; }
             sleep 5
           done
           curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"Say hello."}],"max_tokens":200}'; echo; free -g
       - name: Take the exam
-        env: { OPENAI_API_KEY: none }
+        # 172.17.0.1 is this machine, seen from the container in which the agent works
+        env: { OPENAI_API_KEY: none, OPENAI_BASE_URL: "http://172.17.0.1:8080/v1" }
         run: |
           pipx install -q harbor==0.32.0
-          harbor run -p task -a terminus-2 -m "openai/$NAME" --ak api_base=http://127.0.0.1:8080/v1 --ak max_turns=100 \
-            --ak 'model_info={"max_input_tokens": 32768, "max_output_tokens": 8192, "input_cost_per_token": 0, "output_cost_per_token": 0}' \
-            --agent-timeout-multiplier 4 -o jobs --job-name exam -y
+          harbor run -p task -a mini-swe-agent -m "openai/$NAME" --agent-timeout-multiplier 4 -o jobs --job-name exam -y
       - name: What came out
         if: always()
         run: |
