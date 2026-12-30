@@ -17,6 +17,9 @@ on:
       attempts:
         description: Attempts of each model, as JSON
         default: '[1]'
+      hours:
+        description: Hours that each attempt gets. The task itself gives one hour, for faster machines
+        default: '4'
 permissions:
   contents: read
 defaults:
@@ -42,6 +45,7 @@ jobs:
       FROM: ${{ matrix.model.from }}
       WINDOW: ${{ matrix.model.window }} # only to test what happens when it's wrong
       ATTEMPT: ${{ matrix.attempt }}
+      HOURS: ${{ inputs.hours }}
     steps:
       - uses: actions/checkout@v5
       - name: Start the model
@@ -61,7 +65,7 @@ jobs:
           window=${WINDOW:-$((holds - ANSWER))}
           echo "The server holds $holds tokens, so the agent gets $window."
           jq -n --argjson holds "$holds" --argjson window "$window" --arg server "$(jq -r .build_info props.json)" --arg image "$(docker inspect -f '{{.Image}}' model)" --arg machine "$(uname -m), $(nproc) processors, $(free -g | awk '/Mem/ {print $2}') GB" \
-            '{model: env.NAME, from: env.FROM, attempt: (env.ATTEMPT | tonumber), harbor: env.HARBOR, agent: ("mini-swe-agent " + env.AGENT), server_holds: $holds, agent_window: $window, longest_answer: (env.ANSWER | tonumber), server: $server, server_image: $image, machine: $machine, commit: env.GITHUB_SHA, run: env.GITHUB_RUN_ID}' | tee jobs/settings.json
+            '{model: env.NAME, from: env.FROM, attempt: (env.ATTEMPT | tonumber), harbor: env.HARBOR, agent: ("mini-swe-agent " + env.AGENT), server_holds: $holds, agent_window: $window, longest_answer: (env.ANSWER | tonumber), hours: (env.HOURS | tonumber), server: $server, server_image: $image, machine: $machine, commit: env.GITHUB_SHA, run: env.GITHUB_RUN_ID}' | tee jobs/settings.json
           echo "window=$window" >> "$GITHUB_ENV"
       - name: Take the exam
         # 172.17.0.1 is this machine, seen from the container in which the agent works
@@ -69,7 +73,7 @@ jobs:
         run: |
           pipx install -q "harbor==$HARBOR"
           harbor run -p task -a mini-swe-agent -m "openai/$NAME" --ak "version=$AGENT" --ak "max_tokens=$ANSWER" \
-            --ak "config={\"model\": {\"context_window\": $window}}" --agent-timeout-multiplier 4 -o jobs --job-name exam -y
+            --ak "config={\"model\": {\"context_window\": $window}}" --agent-timeout-multiplier "$HOURS" -o jobs --job-name exam -y
       - name: What it left behind, as text (base64 of a tar.gz)
         if: always()
         run: |
