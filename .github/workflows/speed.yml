@@ -1,0 +1,39 @@
+name: speed
+# How fast are open models on GitHub's free machines? Four processors, 16 GB, no graphics card.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Files on Hugging Face, as JSON
+        default: '["ggml-org/gpt-oss-20b-GGUF"]'
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Which models are there in the right size?
+        run: |
+          for who in unsloth ggml-org bartowski lmstudio-community; do
+            curl -s "https://huggingface.co/api/models?author=$who&search=GGUF&sort=downloads&direction=-1&limit=70" | jq -r '.[] | "\(.id) \(.downloads) \(.createdAt[0:10])"'
+          done | sort -k3 -r | head -150
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        model: ${{ fromJSON(inputs.models) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", MODEL: "${{ matrix.model }}" }
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-600; free -g; df -h / /mnt | cat
+          arch=x64; [ "$(uname -m)" = aarch64 ] && arch=arm64
+          gh release download -R ggml-org/llama.cpp -p "*bin-ubuntu-$arch.tar.gz" -O llama.tgz && mkdir llama && tar xzf llama.tgz -C llama --strip-components=1 && ls llama | head -40
+          export LD_LIBRARY_PATH=$PWD/llama
+          ./llama/llama-server --version
+          time ./llama/llama-bench -hf "$MODEL" -p 1024 -n 64 -r 2 -t 4 || true
