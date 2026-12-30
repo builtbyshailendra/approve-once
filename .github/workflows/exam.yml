@@ -1,0 +1,61 @@
+name: exam
+# Open AI models take the task on GitHub's free machines: no graphics card, no key, no cost. It's the task as it is, with
+# Harbor's own agent, Terminus 2, and the same hidden grader. The only change is more time, because the machines are slow.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: The models on Hugging Face, as JSON
+        default: '[{"name": "gpt-oss-20b", "from": "-hf ggml-org/gpt-oss-20b-GGUF --temp 1.0 --top-p 1.0 --top-k 0"}]'
+      attempts:
+        description: Attempts of each model, as JSON
+        default: '[1]'
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  attempt:
+    name: ${{ matrix.model.name }}, attempt ${{ matrix.attempt }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.models) }}
+        attempt: ${{ fromJSON(inputs.attempts) }}
+    env:
+      NAME: ${{ matrix.model.name }}
+      FROM: ${{ matrix.model.from }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start the model
+        run: |
+          read -ra from <<< "$FROM"
+          docker run -d --name model --network host -v "$HOME/models:/root/.cache" ghcr.io/ggml-org/llama.cpp:server \
+            "${from[@]}" --alias "$NAME" --host 127.0.0.1 --port 8080 --ctx-size 32768 --parallel 1 --threads 4 --jinja --no-mmproj
+          until curl -sf http://127.0.0.1:8080/health; do
+            [ "$(docker inspect -f '{{.State.Running}}' model)" = true ] || { docker logs model 2>&1 | tail -30; exit 1; }
+            sleep 5
+          done
+          curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"Say hello."}],"max_tokens":200}'; echo; free -g
+      - name: Take the exam
+        env: { OPENAI_API_KEY: none }
+        run: |
+          pipx install -q harbor==0.32.0
+          harbor run -p task -a terminus-2 -m "openai/$NAME" --ak api_base=http://127.0.0.1:8080/v1 --ak max_turns=100 \
+            --ak 'model_info={"max_input_tokens": 32768, "max_output_tokens": 8192, "input_cost_per_token": 0, "output_cost_per_token": 0}' \
+            --agent-timeout-multiplier 4 -o jobs --job-name exam -y
+      - name: What came out
+        if: always()
+        run: |
+          docker logs model 2>&1 | grep -E "eval time|total time" | tail -6
+          find jobs -type f | grep -v "/episode-" | head -60
+          cat jobs/exam/result.json | head -c 1500; echo
+          tar cz --exclude='episode-*' --exclude='*.cast' jobs | base64 -w 0
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ${{ matrix.model.name }}-${{ matrix.attempt }}
+          path: jobs
