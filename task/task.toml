@@ -12,6 +12,7 @@ tags = ["postgresql", "concurrency", "idempotency", "crash-recovery", "agents"]
 
 [agent]
 timeout_sec = 3600.0
+network_mode = "no-network"      # the solution is public. Harbor still lets the agent reach its model
 
 [verifier]
 environment_mode = "separate"

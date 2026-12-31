@@ -53,6 +53,12 @@ def grade(kind: str, name: str) -> tuple[str, set[str], set[str]]:
         report = logs / "ctrf.json"
         tests = json.loads(report.read_text())["results"]["tests"] if report.exists() else []
 
+    if name == "reference-solution":
+        # Keep the offline exam check in sync with the actual cases collected by pytest.
+        manifest = HERE.parent / "exam/grader_cases.txt"
+        if sorted(t["name"] for t in tests) != manifest.read_text().splitlines():
+            raise ValueError("Reference grader cases differ from exam/grader_cases.txt. Check the report and case list.")
+
     def named(status: str) -> set[str]:
         return {t["name"].split("::")[-1].split("[")[0] for t in tests if t["status"] == status}
 

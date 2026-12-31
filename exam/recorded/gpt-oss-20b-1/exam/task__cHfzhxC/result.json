@@ -1,0 +1,173 @@
+{
+ "schema_version": 1,
+ "id": "d5af69a1-431b-43fc-8d79-49b25d9b8510",
+ "task_name": "builtbyshailendra/approve-once",
+ "trial_name": "task__cHfzhxC",
+ "trial_uri": "file:///home/runner/work/approve-once/approve-once/jobs/exam/task__cHfzhxC",
+ "task_id": {
+  "path": "task"
+ },
+ "source": null,
+ "task_checksum": "4886dddad758b4d2e10f3607d9c52fa9ea3b54d831baa01e3c56633e7cc6257d",
+ "config": {
+  "schema_version": 1,
+  "task": {
+   "path": "task",
+   "git_url": null,
+   "git_commit_id": null,
+   "name": null,
+   "ref": null,
+   "overwrite": false,
+   "download_dir": null,
+   "source": null
+  },
+  "trial_name": "task__cHfzhxC",
+  "trials_dir": "jobs/exam",
+  "install_only": false,
+  "atif_versions": null,
+  "atif_allow_major_conversion": false,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": 4.0,
+  "verifier_timeout_multiplier": null,
+  "agent_setup_timeout_multiplier": null,
+  "environment_build_timeout_multiplier": null,
+  "agent": {
+   "name": "terminus-2",
+   "import_path": null,
+   "model_name": "openai/gpt-oss-20b",
+   "base_url": null,
+   "model_api_key_name": null,
+   "model_api_format": null,
+   "skip_model_parsing": false,
+   "n_concurrent": null,
+   "concurrency_group": null,
+   "skills": [],
+   "override_timeout_sec": null,
+   "override_setup_timeout_sec": null,
+   "max_timeout_sec": null,
+   "resume_trajectory": false,
+   "load_trajectory": null,
+   "extra_allowed_hosts": [],
+   "kwargs": {
+    "api_base": "http://127.0.0.1:8080/v1",
+    "max_turns": 100,
+    "model_info": {
+     "max_input_tokens": 32768,
+     "max_output_tokens": 8192,
+     "input_cost_per_token": 0,
+     "output_cost_per_token": 0
+    }
+   },
+   "mcp_servers": []
+  },
+  "user_agent": null,
+  "environment": {
+   "type": "docker",
+   "import_path": null,
+   "force_build": false,
+   "delete": true,
+   "stream": false,
+   "record": false,
+   "cpu_enforcement_policy": "auto",
+   "memory_enforcement_policy": "auto",
+   "override_cpus": null,
+   "override_memory_mb": null,
+   "override_storage_mb": null,
+   "override_gpus": null,
+   "override_tpu": null,
+   "mounts": null,
+   "extra_docker_compose": [],
+   "kwargs": {},
+   "extra_allowed_hosts": []
+  },
+  "verifier": {
+   "override_timeout_sec": null,
+   "max_timeout_sec": null,
+   "disable": false
+  },
+  "override_error_policy": {},
+  "artifacts": [],
+  "extra_instruction_paths": [],
+  "extra_instructions": [],
+  "job_id": "45b76394-82e1-4dfe-80bf-ff5412069e46",
+  "source_trial": null
+ },
+ "agent_info": {
+  "name": "terminus-2",
+  "version": "2.0.0",
+  "model_info": {
+   "name": "gpt-oss-20b",
+   "provider": "openai"
+  }
+ },
+ "agent_result": {
+  "n_input_tokens": 146792,
+  "n_cache_tokens": 139390,
+  "n_output_tokens": 14432,
+  "cost_usd": null,
+  "model_usage": {
+   "gpt-oss-20b": {
+    "n_input_tokens": 146792,
+    "n_cache_tokens": 139390,
+    "n_output_tokens": 14432,
+    "cost_usd": null
+   }
+  },
+  "rollout_details": [],
+  "metadata": {
+   "n_episodes": 22,
+   "api_request_times_msec": [
+    60276.241064071655,
+    6653.781414031982,
+    34824.50985908508,
+    53411.094427108765,
+    11647.615909576416,
+    56359.137535095215,
+    243113.59882354736,
+    50599.05648231506,
+    16073.11463356018,
+    71424.98254776001,
+    95414.38126564026,
+    16720.353603363037,
+    127493.77942085266,
+    817031.0883522034,
+    281698.58050346375,
+    29591.574668884277,
+    270780.68709373474,
+    3301890.558719635,
+    1163924.1905212402,
+    71872.71094322205,
+    119420.69005966187,
+    49005.40256500244
+   ],
+   "summarization_count": 0
+  }
+ },
+ "verifier_result": {
+  "rewards": {
+   "reward": 0.0
+  }
+ },
+ "verifier_environment_mode": "separate",
+ "exception_info": null,
+ "started_at": "2026-12-30T14:28:34.344898Z",
+ "finished_at": "2026-12-30T16:26:15.159273Z",
+ "environment_setup": {
+  "started_at": "2026-12-30T14:28:34.361313Z",
+  "finished_at": "2026-12-30T14:28:59.864171Z"
+ },
+ "agent_setup": {
+  "started_at": "2026-12-30T14:28:59.864217Z",
+  "finished_at": "2026-12-30T14:29:09.409172Z"
+ },
+ "agent_execution": {
+  "started_at": "2026-12-30T14:29:09.409385Z",
+  "finished_at": "2026-12-30T16:25:06.872130Z"
+ },
+ "verifier": {
+  "started_at": "2026-12-30T16:25:17.343549Z",
+  "finished_at": "2026-12-30T16:26:15.159260Z"
+ },
+ "step_results": null,
+ "reward_valid": true
+}

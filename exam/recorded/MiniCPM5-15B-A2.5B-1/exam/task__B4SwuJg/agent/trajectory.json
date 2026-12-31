@@ -1,0 +1,27 @@
+{
+ "schema_version": "ATIF-v1.7",
+ "session_id": "task__B4SwuJg__agent",
+ "agent": {
+  "name": "mini-swe-agent",
+  "version": "3.1.0",
+  "model_name": "openai/MiniCPM5-15B-A2.5B"
+ },
+ "steps": [
+  {
+   "step_id": 1,
+   "source": "system",
+   "message": "You are a helpful assistant that can interact with a computer."
+  },
+  {
+   "step_id": 2,
+   "source": "user",
+   "message": "Please solve this issue: The approvals service in `/app` lets the on-call lead approve an action that an AI agent proposed, such as rolling back a deployment. L [cut]"
+  }
+ ],
+ "notes": "Converted from mini-swe-agent trajectory format to ATIF",
+ "final_metrics": {
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "total_steps": 2
+ }
+}
