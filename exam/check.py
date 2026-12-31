@@ -11,8 +11,8 @@ attempt left behind and puts it into one of four groups:
 
     python exam/check.py JOBS --expect '[["gpt-oss-20b", 1], ["gpt-oss-20b", 2]]' [--json FILE]
 
-JOBS has one folder for each attempt, named MODEL-NUMBER, with Harbor's job in it. It prints a table and ends with 1 if
-any expected attempt is broken or missing. No other packages are needed.
+JOBS has one folder for each attempt, named MODEL-NUMBER, with Harbor's job in it. Each model and attempt pair must
+be unique. The checker exits with 1 for broken or missing attempts and 2 for invalid arguments. No packages are needed.
 """
 import argparse
 import json
@@ -128,6 +128,9 @@ def look(folder: Path, model: str) -> dict:
             out["ended"] = read(own).get("info", {}).get("exit_status") or "without saying why"
             if out["ended"] not in ENDS:
                 raise Broken(f"the agent ended with {out['ended']}")
+        # Even a consistent test report is unusable if Harbor invalidated the reward.
+        if result.get("reward_valid") is not True:
+            raise Broken("Harbor did not confirm reward_valid")
         reward, tests, failed = what_the_grader_said(trial)
         return out | {"state": "passed" if reward else "failed", "tests": tests, "failed": failed}
     except Broken as e:
@@ -147,10 +150,28 @@ def table(attempts: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def expected_attempts(text: str) -> list[tuple[str, int]]:
+    pairs = json.loads(text)
+    if not isinstance(pairs, list):
+        raise argparse.ArgumentTypeError("expected a list of model and attempt pairs")
+    seen = set()
+    attempts = []
+    for pair in pairs:
+        if (not isinstance(pair, list) or len(pair) != 2 or not isinstance(pair[0], str)
+                or not pair[0].strip() or type(pair[1]) is not int):
+            raise argparse.ArgumentTypeError("each pair needs a model name and an integer attempt number")
+        model, number = pair
+        if (model, number) in seen:
+            raise argparse.ArgumentTypeError(f"duplicate attempt {number} for {model}")
+        seen.add((model, number))
+        attempts.append((model, number))
+    return attempts
+
+
 def main() -> int:
     args = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     args.add_argument("jobs", type=Path)
-    args.add_argument("--expect", required=True, type=json.loads, help='[["MODEL", NUMBER], ...]')
+    args.add_argument("--expect", required=True, type=expected_attempts, help='[["MODEL", NUMBER], ...]')
     args.add_argument("--json", type=Path, help="write the results here too")
     args = args.parse_args()
     attempts = [{"model": m, "attempt": n} | look(args.jobs / f"{m}-{n}", m) for m, n in args.expect]

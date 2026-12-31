@@ -138,6 +138,16 @@ class Check(unittest.TestCase):
         (self.attempt() / "verifier/reward.txt").write_text("")
         self.assertBroken("no reward")
 
+    def test_an_invalidated_reward_is_neither_a_failure_nor_a_pass(self):
+        trial = self.attempt()
+        for flag in (False, None, 1, "true"):
+            with self.subTest(flag=flag):
+                self.change(trial / "result.json", lambda d: d.update(reward_valid=flag))
+                self.assertBroken("reward_valid")
+        self.grader(trial, "1", "passed")
+        self.change(trial / "result.json", lambda d: d.update(reward_valid=False))
+        self.assertBroken("reward_valid")
+
     def test_a_reward_that_does_not_fit_the_tests(self):
         (self.attempt() / "verifier/reward.txt").write_text("1")
         self.assertBroken("the reward is 1, but 21 tests failed")
@@ -178,6 +188,23 @@ class Check(unittest.TestCase):
         self.attempt(ERROR)
         self.assertEqual(self.run_it([REAL, 1], [ERROR, 1])[0], 1, "one attempt is broken")
         self.assertEqual(self.run_it()[0], 1, "nothing was expected")
+
+    def test_duplicate_expectations_cannot_count_one_trial_twice(self):
+        self.attempt()
+        code, out = self.run_it([REAL, 1], [REAL, 1])
+        self.assertNotEqual(code, 0)
+        self.assertIn("duplicate", out)
+        self.assertNotIn("2 of 2", out)
+        self.attempt(number=2)
+        self.assertEqual(self.run_it([REAL, 1], [REAL, 2])[0], 0)
+
+    def test_attempt_numbers_must_be_integers(self):
+        self.attempt()
+        for number in ("1", True, 1.0):
+            with self.subTest(number=number):
+                code, out = self.run_it([REAL, number])
+                self.assertNotEqual(code, 0)
+                self.assertIn("integer", out)
 
 
 if __name__ == "__main__":

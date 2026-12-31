@@ -75,11 +75,10 @@ jobs:
           pipx install -q "harbor==$HARBOR"
           harbor run -p task -a mini-swe-agent -m "openai/$NAME" --ak "version=$AGENT" --ak "max_tokens=$ANSWER" \
             --ak "config={\"model\": {\"context_window\": $window}}" --agent-timeout-multiplier "$HOURS" -o "$LEFT" --job-name exam -y
-      - name: What it left behind, as text (base64 of a tar.gz)
+      - name: Show model timings
         if: always()
         run: |
           docker logs model 2>&1 | grep -E "eval time|total time" | tail -6 || true
-          tar cz --exclude='episode-*' --exclude='*.cast' --exclude='setup' all | base64 -w 0
       - uses: actions/upload-artifact@v6
         if: always()
         with:
