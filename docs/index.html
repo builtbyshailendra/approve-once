@@ -85,7 +85,7 @@
   <h2 id="exam-title">An exam for coding agents</h2>
   <p>The bug is a real one. A test found it in one of my own programs. I made an exam out of it, called approve-once. The agent gets the broken service and the five rules, and then a grader that it can't see plays the moments. The nineteen repairs are there to test the grader itself: it has to pass the four good ones and fail all the others, each for its own mistake.</p>
   <p>At first, one of my four good designs failed one run in eight. The grader was right. I had left a gap, and it's the last of the nine repairs above.</p>
-  <p>I wrote the repairs together with an AI assistant. No AI model has taken the exam yet, so I can't say how hard it is for one. To let one try:</p>
+  <p>I wrote the repairs together with an AI assistant. Three open AI models have tried the exam once each, on slow machines. None of them passed, and time ran out for all three. <a href="https://github.com/builtbyshailendra/approve-once#three-open-models-tried-it">Here's what each one left behind.</a> To let another one try:</p>
   <pre class="shell">pip install harbor==0.31.0
 git clone https://github.com/builtbyshailendra/approve-once && cd approve-once
 harbor run -p task -a claude-code -m &lt;model&gt;</pre>

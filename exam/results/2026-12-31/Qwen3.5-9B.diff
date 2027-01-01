@@ -1,0 +1,176 @@
+diff --git a/approvals/schema.sql b/approvals/schema.sql
+index 3ea19be..374eb76 100644
+--- a/approvals/schema.sql
++++ b/approvals/schema.sql
+@@ -12,5 +12,6 @@ CREATE TABLE IF NOT EXISTS approvals (
+   decided_by   text,
+   decided_at   timestamptz,
+   reason       text,
+-  outcome      text                    -- what the ops API answered
++  outcome      text,                   -- what the ops API answered
++  is_executing boolean DEFAULT false   -- flag to prevent concurrent execution
+ );
+diff --git a/approvals/service.py b/approvals/service.py
+index 6e58e34..77f41b9 100644
+--- a/approvals/service.py
++++ b/approvals/service.py
+@@ -3,6 +3,7 @@ import hashlib
+ import json
+ import uuid
+ from datetime import datetime, timedelta, timezone
++from typing import Optional
+ 
+ from psycopg.types.json import Jsonb
+ 
+@@ -54,11 +55,16 @@ def edit(approval_id: int, args: dict) -> dict:
+ 
+ 
+ def approve(approval_id: int, user: str, seen_hash: str, reason: str) -> dict:
++    """Approve an action. This triggers execution in a separate thread."""
+     _decide(approval_id, "approved", user, seen_hash, reason)
+-    return _run(approval_id)
++    # Start execution in a background thread to not block other approvals
++    from threading import Thread
++    Thread(target=lambda: _run(approval_id)).start()
++    return get(approval_id)
+ 
+ 
+ def reject(approval_id: int, user: str, seen_hash: str, reason: str) -> dict:
++    """Reject an action."""
+     _decide(approval_id, "rejected", user, seen_hash, reason)
+     return get(approval_id)
+ 
+@@ -66,10 +72,20 @@ def reject(approval_id: int, user: str, seen_hash: str, reason: str) -> dict:
+ def recover() -> list[int]:
+     """Finish approvals whose server died before the action was done."""
+     with connect() as conn:
+-        stuck = conn.execute("SELECT id FROM approvals WHERE status = 'approved' ORDER BY id").fetchall()
++        stuck = conn.execute(
++            "SELECT id, tool, args, hash FROM approvals WHERE status = 'approved' AND outcome IS NULL "
++            "ORDER BY id FOR UPDATE"
++        ).fetchall()
++    recovered = []
+     for row in stuck:
+-        _run(row["id"])
+-    return [row["id"] for row in stuck]
++        try:
++            # Use a fresh hash check
++            _run(row["id"], force=True)
++            recovered.append(row["id"])
++        except Conflict:
++            # Already executed, failed, or hash mismatch
++            pass
++    return recovered
+ 
+ 
+ def _must_be_pending(approval: dict) -> None:
+@@ -78,19 +94,95 @@ def _must_be_pending(approval: dict) -> None:
+ 
+ 
+ def _decide(approval_id: int, status: str, user: str, seen_hash: str, reason: str) -> None:
+-    approval = get(approval_id)
+-    _must_be_pending(approval)
+-    if approval["hash"] != seen_hash:
+-        raise Conflict("the request changed after you saw it; review it again")
++    """Atomically decide an approval using row-level locking."""
+     with connect() as conn:
+-        conn.execute("UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
+-                     (status, user, reason, approval_id))
+-
+-
+-def _run(approval_id: int) -> dict:
+-    approval = get(approval_id)
+-    worked, output = ops.run(approval["tool"], approval["args"], key=str(uuid.uuid4()))
++        # Lock the row to prevent concurrent decisions
++        conn.execute("SELECT * FROM approvals WHERE id = %s FOR UPDATE", (approval_id,))
++        approval = conn.fetchone()
++        
++        if approval is None:
++            raise NotFound(f"no approval {approval_id}")
++        
++        # Check if already decided (for race conditions)
++        if approval["status"] != "pending":
++            raise Conflict(f"approval {approval_id} is already {approval['status']}")
++        
++        # Check hash matches what was seen
++        if approval["hash"] != seen_hash:
++            raise Conflict("the request changed after you saw it; review it again")
++        
++        # Check expiration within the transaction
++        if approval["expires_at"] <= datetime.now(timezone.utc):
++            raise Conflict("the approval has expired")
++        
++        # Atomically update the status
++        conn.execute(
++            "UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s "
++            "WHERE id = %s AND status = 'pending'",
++            (status, user, reason, approval_id)
++        )
++        
++        # Verify the update succeeded
++        conn.execute("SELECT status FROM approvals WHERE id = %s", (approval_id,))
++        result = conn.fetchone()
++        if result is None or result["status"] != "pending":
++            # If status changed, re-fetch and raise conflict
++            conn.execute("SELECT status FROM approvals WHERE id = %s", (approval_id,))
++            current = conn.fetchone()
++            if current and current["status"] != status:
++                raise Conflict(f"approval {approval_id} is now {current['status']}")
++        
++        # Re-fetch the full record
++        conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,))
++        approval = conn.fetchone()
++        approval["status"] = status
++
++
++def _run(approval_id: int, force: bool = False) -> dict:
++    """Run the approved action. Idempotent - only runs once."""
+     with connect() as conn:
+-        conn.execute("UPDATE approvals SET status = %s, outcome = %s WHERE id = %s",
+-                     ("executed" if worked else "failed", output, approval_id))
+-    return get(approval_id)
++        # Lock the row to prevent concurrent executions
++        conn.execute("SELECT * FROM approvals WHERE id = %s FOR UPDATE", (approval_id,))
++        approval = conn.fetchone()
++        
++        if approval is None:
++            raise NotFound(f"no approval {approval_id}")
++        
++        # If already executed or failed, return immediately
++        if approval["status"] in ("executed", "failed"):
++            return conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
++        
++        # If already executing (concurrent), return the current state
++        if approval["is_executing"]:
++            return conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
++        
++        # Mark as executing
++        conn.execute("UPDATE approvals SET is_executing = true WHERE id = %s", (approval_id,))
++        
++        try:
++            # Get the current tool and args to ensure we're running the right action
++            conn.execute("SELECT tool, args FROM approvals WHERE id = %s FOR UPDATE", (approval_id,))
++            approval = conn.fetchone()
++            
++            if approval is None:
++                raise NotFound(f"no approval {approval_id}")
++            
++            # Verify the approval is still approved
++            if approval["status"] != "approved":
++                raise Conflict(f"approval {approval_id} is no longer approved")
++            
++            # Run the action
++            worked, output = ops.run(approval["tool"], approval["args"], key=str(uuid.uuid4()))
++            
++            # Update the status
++            conn.execute(
++                "UPDATE approvals SET status = %s, outcome = %s, is_executing = false WHERE id = %s",
++                ("executed" if worked else "failed", output, approval_id)
++            )
++            
++            return conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
++            
++        except Exception:
++            # Mark as not executing on error
++            conn.execute("UPDATE approvals SET is_executing = false WHERE id = %s", (approval_id,))
++            raise

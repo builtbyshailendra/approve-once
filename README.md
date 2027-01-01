@@ -12,7 +12,7 @@ The agent gets a small approval service (Python, FastAPI, PostgreSQL) and has to
 
 [Harbor](https://github.com/harbor-framework/harbor) task format · PostgreSQL 16 · pytest · Docker. Personal project, built pairing with Claude Code.
 
-> **No AI model has been run on this yet**, so there is no pass rate, and I can't say how hard it is for one. That table comes next.
+> **Three open AI models have tried it once each, and none of them passed.** They had four hours on slow machines, and time ran out for all three, so this isn't a pass rate. [What each one left behind](#three-open-models-tried-it)
 
 ## The bug
 
@@ -69,7 +69,27 @@ A grader can be wrong in two ways: it can reject a good solution or accept a bad
 | Harbor 0.31.0, nop agent (does nothing) | reward 0 |
 | The 4 correct designs, 10 runs each, three at a time on two CPU cores | 40 of 40 pass |
 | 7 of the wrong fixes, 8 runs each, under the same load | 56 of 56 fail, each on the test meant for it |
-| Live models | not run yet |
+| Three open models, one attempt each | none passed: [details](#three-open-models-tried-it) |
+
+## Three open models tried it
+
+On 31 December 2026 each of them got one attempt on GitHub's free machines: no graphics card, four hours instead of the one hour that the task gives. None passed, and none got to the end before its time was up. ([run](https://github.com/builtbyshailendra/approve-once/actions/runs/53025524827))
+
+| Model | Tests passed | What it left behind |
+|---|---|---|
+| gpt-oss-20b | 15 of 21 | Approving and rejecting hold up when people click at the same moment, and every action keeps one key ([its changes](exam/results/2026-12-31/gpt-oss-20b.diff)). But it forgot the edit: a change that comes in late still gets through, and then an action runs that the approver never saw. And a request that has expired can be approved. |
+| MiniCPM5-15B-A2.5B | 6 of 21 | The code as it was. After four hours it had read everything and got the service's own tests to run. |
+| Qwen3.5-9B | 0 of 21 | A service that answers every decision with an error ([its changes](exam/results/2026-12-31/Qwen3.5-9B.diff)). It had rewritten the whole approval, with a call that the database driver doesn't have. It was looking at exactly that call when its time was up. |
+
+The broken code that they start from passes 6 of 21, because six of the tests check what already works.
+
+**What this doesn't say:** which of the models is better. It's one attempt each, on machines where they write about two to five tokens a second. On a faster one, each of them would get further.
+
+**What isn't counted:** on 30 December the same three models "scored" 0, and GitHub was green. None of them had seen the task. The program around the model had stopped at the start, and Harbor still gave out a reward of 0 and called it valid ([that run](https://github.com/builtbyshailendra/approve-once/actions/runs/52807335753)). Since then [`exam/check.py`](exam/check.py) reads what each attempt left behind: did the model answer, did its commands run, did every test of the grader run? If not, the attempt is broken and the workflow fails.
+
+Before that, gpt-oss-20b had one attempt of two hours with another agent program, Terminus 2. It failed all 21 tests.
+
+Settings: Harbor 0.32.0, mini-swe-agent 3.1.0, llama.cpp b13849, 4-bit model files, 40,960 tokens of context. [All settings and results](exam/results/2026-12-31). To let other models try, start the `exam` workflow in a fork. It needs no key and costs nothing in a public repository.
 
 ## Run it
 
@@ -89,7 +109,7 @@ harbor run -p task -a claude-code -m <model>  # a real attempt; needs an API key
 - **The solution is public.** This shows how I build and test a task. It isn't a secret benchmark, and a model that has read this repo has an advantage.
 - **Everything runs on one machine.** The instruction says the servers run on different machines. A lock file is caught by the freeze script, not by real separation.
 - **The base image is a tag, not a digest,** and Ubuntu packages aren't pinned, so a rebuild months from now can differ slightly. Python packages are pinned.
-- **Tested on x86-64 only.**
+- **The 21 cases of the self-check ran on x86-64 only.** The open models took the exam on ARM machines, with the same grader.
 
 ## Layout
 
@@ -100,5 +120,6 @@ harbor run -p task -a claude-code -m <model>  # a real attempt; needs an API key
 | `task/tests/` | the hidden grader: `harness.py` sets up the races, `test_outputs.py` checks the promises |
 | `task/solution/` | the reference solution |
 | `selfcheck/` | the designs that must pass and the wrong fixes that must fail |
+| `exam/` | the check that tells a real 0 from a broken run, and the results of the open models |
 | `docs/` | the web page |
 | `LEARN.md` | the ideas behind it, and questions to answer without notes |

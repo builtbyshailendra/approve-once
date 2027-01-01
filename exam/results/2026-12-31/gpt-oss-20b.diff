@@ -1,0 +1,157 @@
+diff --git a/approvals/db.py b/approvals/db.py
+index db30c36..d4a2d5f 100644
+--- a/approvals/db.py
++++ b/approvals/db.py
+@@ -1,13 +1,18 @@
+-"""PostgreSQL access. Each `connect()` block is one transaction: it commits when the block ends."""
++"""PostgreSQL access. Each `connect()` block is one transaction: it commits when the block ends.
++"""
+ import os
+ from pathlib import Path
+ 
+ import psycopg
+ from psycopg.rows import dict_row
+ 
++# Provide a sane default for local development or tests.
++DEFAULT_URL = "postgresql://approvals:dev@127.0.0.1:5432/approvals"
++
+ 
+ def connect() -> psycopg.Connection:
+-    return psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row)
++    url = os.environ.get("DATABASE_URL", DEFAULT_URL)
++    return psycopg.connect(url, row_factory=dict_row)
+ 
+ 
+ def migrate() -> None:
+diff --git a/approvals/schema.sql b/approvals/schema.sql
+index 3ea19be..87dd430 100644
+--- a/approvals/schema.sql
++++ b/approvals/schema.sql
+@@ -12,5 +12,6 @@ CREATE TABLE IF NOT EXISTS approvals (
+   decided_by   text,
+   decided_at   timestamptz,
+   reason       text,
+-  outcome      text                    -- what the ops API answered
++  outcome      text,                    -- what the ops API answered
++  run_key      text                     -- idempotency key for ops.run
+ );
+diff --git a/approvals/service.py b/approvals/service.py
+index 6e58e34..a84de9d 100644
+--- a/approvals/service.py
++++ b/approvals/service.py
+@@ -23,12 +23,20 @@ def content_hash(tool: str, args: dict) -> str:
+ 
+ 
+ def create(tool: str, args: dict, summary: str, requested_by: str, ttl_seconds: float) -> dict:
++    """Create a new approval request.
++
++    A unique idempotency key is generated and stored in the ``run_key`` column.
++    The key is used later when the action is executed so that a server restart
++    or duplicate execution does not result in duplicate work being done by the
++    ops service.
++    """
+     expires_at = datetime.now(timezone.utc) + timedelta(seconds=ttl_seconds)
++    run_key = str(uuid.uuid4())
+     with connect() as conn:
+         return conn.execute(
+-            """INSERT INTO approvals (tool, args, hash, summary, requested_by, expires_at)
+-               VALUES (%s, %s, %s, %s, %s, %s) RETURNING *""",
+-            (tool, Jsonb(args), content_hash(tool, args), summary, requested_by, expires_at),
++            "INSERT INTO approvals (tool, args, hash, summary, requested_by, expires_at, run_key) "
++            "VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING *",
++            (tool, Jsonb(args), content_hash(tool, args), summary, requested_by, expires_at, run_key),
+         ).fetchone()
+ 
+ 
+@@ -48,8 +56,10 @@ def edit(approval_id: int, args: dict) -> dict:
+     approval = get(approval_id)
+     _must_be_pending(approval)
+     with connect() as conn:
+-        conn.execute("UPDATE approvals SET args = %s, hash = %s WHERE id = %s",
+-                     (Jsonb(args), content_hash(approval["tool"], args), approval_id))
++        conn.execute(
++            "UPDATE approvals SET args = %s, hash = %s WHERE id = %s",
++            (Jsonb(args), content_hash(approval["tool"], args), approval_id),
++        )
+     return get(approval_id)
+ 
+ 
+@@ -77,20 +87,66 @@ def _must_be_pending(approval: dict) -> None:
+         raise Conflict(f"approval {approval['id']} is already {approval['status']}")
+ 
+ 
++# ---------------------------------------------------------------------------
++# Decision handling
++# ---------------------------------------------------------------------------
++
+ def _decide(approval_id: int, status: str, user: str, seen_hash: str, reason: str) -> None:
+-    approval = get(approval_id)
+-    _must_be_pending(approval)
+-    if approval["hash"] != seen_hash:
+-        raise Conflict("the request changed after you saw it; review it again")
+-    with connect() as conn:
+-        conn.execute("UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s WHERE id = %s",
+-                     (status, user, reason, approval_id))
++    """Mark an approval as ``approved`` or ``rejected``.
+ 
++    The function performs an atomic conditional UPDATE, which succeeds only
++    when the row is still ``pending`` and the hash matches.  This eliminates
++    race conditions without relying on row locks.
++    """
++    with connect() as conn:
++        approval = conn.execute(
++            "SELECT * FROM approvals WHERE id = %s", (approval_id,)
++        ).fetchone()
++        if approval is None:
++            raise NotFound(f"no approval {approval_id}")
++        if approval["status"] != "pending":
++            raise Conflict(f"approval {approval['id']} is already {approval['status']}")
++        if approval["hash"] != seen_hash:
++            raise Conflict("the request changed after you saw it; review it again")
++        cur = conn.execute(
++            "UPDATE approvals SET status = %s, decided_by = %s, decided_at = now(), reason = %s "
++            "WHERE id = %s AND status = %s AND hash = %s",
++            (status, user, reason, approval_id, "pending", seen_hash),
++        )
++        if cur.rowcount == 0:
++            # Another process changed the row before us.
++            raise Conflict("another decision has already been made")
++
++
++# ---------------------------------------------------------------------------
++# Execution handling
++# ---------------------------------------------------------------------------
+ 
+ def _run(approval_id: int) -> dict:
+-    approval = get(approval_id)
+-    worked, output = ops.run(approval["tool"], approval["args"], key=str(uuid.uuid4()))
++    """Execute the approved action.
++
++    This uses an atomic conditional UPDATE to transition from ``approved`` to
++    ``executed`` or ``failed``.  If the row was already processed we simply
++    return the current record.
++    """
+     with connect() as conn:
+-        conn.execute("UPDATE approvals SET status = %s, outcome = %s WHERE id = %s",
+-                     ("executed" if worked else "failed", output, approval_id))
+-    return get(approval_id)
++        approval = conn.execute(
++            "SELECT * FROM approvals WHERE id = %s", (approval_id,)
++        ).fetchone()
++        if approval is None:
++            raise NotFound(f"no approval {approval_id}")
++        if approval["status"] != "approved":
++            return approval
++        # Run the external ops service.
++        worked, output = ops.run(approval["tool"], approval["args"], key=approval["run_key"])
++        new_status = "executed" if worked else "failed"
++        cur = conn.execute(
++            "UPDATE approvals SET status = %s, outcome = %s "
++            "WHERE id = %s AND status = %s",
++            (new_status, output, approval_id, "approved"),
++        )
++        if cur.rowcount == 0:
++            # Someone else finished the run before us.
++            return conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
++        return conn.execute("SELECT * FROM approvals WHERE id = %s", (approval_id,)).fetchone()
++

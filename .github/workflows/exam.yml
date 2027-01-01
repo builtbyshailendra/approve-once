@@ -105,8 +105,15 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v7
         with: { path: all, merge-multiple: true, run-id: "${{ inputs.run || github.run_id }}", github-token: "${{ github.token }}" } # each one brings its own folder
-      - run: tar cz --exclude='episode-*' --exclude='*.cast' --exclude='setup' all | base64 -w 0 # only on this branch, for now
       - run: |
           mkdir -p all
           expect=$(jq -nc --argjson m "$MODELS" --argjson a "$ATTEMPTS" '[$m[].name as $n | $a[] | [$n, .]]')
           python3 exam/check.py all --expect "$expect" --json results.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: The failed tests, and what each model changed
+        if: always()
+        run: |
+          cat results.json
+          for attempt in all/*/; do
+            echo "== $attempt"
+            diff -ru task/environment/app/approvals "$attempt"exam/task__*/artifacts/app/approvals || true
+          done
