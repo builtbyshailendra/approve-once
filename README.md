@@ -91,6 +91,22 @@ Before that, gpt-oss-20b had one attempt of two hours with another agent program
 
 Settings: Harbor 0.32.0, mini-swe-agent 3.1.0, llama.cpp b13849, 4-bit model files, 40,960 tokens of context. [All settings and results](exam/results/2026-12-31). To let other models try, start the `exam` workflow in a fork. It needs no key and costs nothing in a public repository.
 
+## Same repairs on three runners
+
+When a score moves between two runs, how much is the code and how much is the machine? Here the code is held fixed: the same 11 stored repairs (the reference solution, the unchanged service, 3 correct designs, 4 wrong fixes and the 2 model repairs from 31 December) graded by the same grader on three Docker runners that differ in one limit each. The protocol and the comparison script ([`rerun/protocol.toml`](rerun/protocol.toml), [`rerun/compare.py`](rerun/compare.py) and its 9 tests) were committed before the first trial.
+
+| Runner | Repairs that scored 1 | Cases scored | Same result as roomy | Time per trial |
+|---|--:|--:|---|--:|
+| roomy: 2 CPUs, 2 GB | 4 of 11 | 231 of 231 | (baseline) | 17 s |
+| quarter-cpu: 0.25 CPU, 2 GB | 4 of 11 | 231 of 231 | 231 of 231 | 59 s |
+| small-memory: 2 CPUs, 160 MB | 0 of 11 | 0 of 231 | not comparable | 4 to 12 s |
+
+- **A quarter of the CPU changed nothing but time.** Every one of the 231 repair-and-case results matched, and nothing came near the grader's 600-second limit (the slowest trial took 144 s).
+- **160 MB turned every repair into a 0, the reference solution included.** pytest was killed for memory (exit 137) before it wrote its report. A scorer that reads the reward alone would say the correct designs broke. The protocol counts these as "the runner broke", scores none of the cases, and refuses to compare that cohort with the others.
+- **The control works.** `compare.py --control` also checks a roomy cohort with one repair dropped and another counted twice: it is reported as incomplete, and its average is not compared.
+
+Full tables: [`rerun/results/comparison.md`](rerun/results/comparison.md); every trial: `rerun/results/trials.json`. One trial per runner, on one x86-64 machine: this shows how the grader behaves when starved, not a distribution. The grader image was built once and reused with `--no-build`; on that machine pip inside Docker needed a network proxy's certificate, so the build used a copy of `task/tests` with the certificate added for the install only. The image's packages are the pinned ones, and the repo's Dockerfile is unchanged.
+
 ## Run it
 
 ```bash
@@ -98,6 +114,8 @@ python selfcheck/run.py                       # all 21 cases, about 10 minutes; 
 python selfcheck/run.py fail.file-lock        # just one
 python selfcheck/record.py                    # record every design again for the web page, about 10 minutes
 python selfcheck/own_tests.py                 # the service's own tests can't tell the designs apart
+python rerun/run.py                           # the 11 repairs on three runners, about 20 minutes; --no-build reuses the grader image
+python rerun/compare.py rerun/results/trials.json --control
 
 pip install harbor==0.31.0
 harbor run -p task -a oracle                  # the reference solution, should score 1
@@ -120,6 +138,7 @@ harbor run -p task -a claude-code -m <model>  # a real attempt; needs an API key
 | `task/tests/` | the hidden grader: `harness.py` sets up the races, `test_outputs.py` checks the promises |
 | `task/solution/` | the reference solution |
 | `selfcheck/` | the designs that must pass and the wrong fixes that must fail |
+| `rerun/` | the same repairs on three runners: protocol, runner, comparison and results |
 | `exam/` | the check that tells a real 0 from a broken run, and the results of the open models |
 | `docs/` | the web page |
 | `LEARN.md` | the ideas behind it, and questions to answer without notes |

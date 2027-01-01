@@ -54,3 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 exam/test_check.py
+      - name: the runner comparison counts a starved runner as broken, not as zeros
+        run: |
+          python3 rerun/test_compare.py
+          python3 rerun/compare.py rerun/results/trials.json --control

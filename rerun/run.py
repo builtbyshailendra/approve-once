@@ -92,8 +92,10 @@ def main() -> int:
     args = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     args.add_argument("--profile", action="append")
     args.add_argument("--repair", action="append")
+    args.add_argument("--no-build", action="store_true", help="use the grader image already on this machine")
     args = args.parse_args()
-    selfcheck.build_image()
+    if not args.no_build:
+        selfcheck.build_image()
     profiles = args.profile or list(PROTOCOL["profiles"])
     repairs = args.repair or PROTOCOL["workload"]["repairs"]
     trials = []

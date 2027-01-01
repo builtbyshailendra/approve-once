@@ -1,0 +1,3032 @@
+{
+ "versions": {
+  "docker": "29.10.2",
+  "kernel": "6.18.44-fc-v5796",
+  "cgroup": "1",
+  "host_cpus": 4,
+  "host_memory_gb": 15.7,
+  "arch": "x86_64",
+  "grader_image": "sha256:b2e0e6845e5b",
+  "grader_requirements": [
+   "annotated-doc==0.0.7",
+   "annotated-types==0.8.0",
+   "anyio==4.16.0",
+   "certifi==2026.11.20",
+   "click==8.5.1",
+   "fastapi==0.168.5",
+   "h11==0.16.0",
+   "httpcore==1.0.9",
+   "httpx==0.29.0",
+   "idna==3.22",
+   "iniconfig==2.3.1",
+   "opentelemetry-api==1.46.2",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "psycopg==3.3.11",
+   "psycopg-binary==3.3.11",
+   "pydantic==2.14.4",
+   "pydantic-core==2.50.5",
+   "pygments==2.21.1",
+   "pytest==9.2.0",
+   "pytest-json-ctrf==0.6.5",
+   "starlette==1.11.2",
+   "typing-extensions==4.16.0",
+   "typing-inspection==0.4.5",
+   "uvicorn==0.58.0"
+  ]
+ },
+ "trials": [
+  {
+   "profile": "roomy",
+   "repair": "reference-solution",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 16.9,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 0,
+   "timed_out": false,
+   "reward": "1",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1638
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 56
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 155
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 262
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 88
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 81
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 102
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 89
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 61
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 61
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 62
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 63
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1037
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3303
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 673
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 730
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2083
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 144
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 3273
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "unchanged",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 36.7,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1686
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 75
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 118
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "failed",
+     "ms": 179
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 87
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "failed",
+     "ms": 87
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "failed",
+     "ms": 94
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 93
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "failed",
+     "ms": 59
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 46
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "failed",
+     "ms": 59
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 46
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1051
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3290
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 670
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "failed",
+     "ms": 664
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "failed",
+     "ms": 2053
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 122
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 3838
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "pass/database-trigger",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 17.0,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 0,
+   "timed_out": false,
+   "reward": "1",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1697
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 79
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 123
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 297
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 94
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 82
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 113
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 95
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 49
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 49
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 49
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 49
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 49
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 49
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1052
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3310
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 672
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 667
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2079
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 128
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 3424
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "pass/repeatable-read",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 16.0,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 0,
+   "timed_out": false,
+   "reward": "1",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1674
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 68
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 112
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 276
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 94
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 83
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 109
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 109
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 55
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1045
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3311
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 675
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 667
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2071
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 111
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 2532
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "pass/row-lock",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 15.9,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 0,
+   "timed_out": false,
+   "reward": "1",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1694
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 64
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 107
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 201
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 93
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 81
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 106
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 107
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1047
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3382
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 665
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 665
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2073
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 109
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 2454
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "fail/look-again",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 36.7,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1724
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 88
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 127
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "failed",
+     "ms": 193
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 89
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "failed",
+     "ms": 89
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "failed",
+     "ms": 96
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 94
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "failed",
+     "ms": 60
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "failed",
+     "ms": 60
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1055
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3286
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 686
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 683
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2084
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 146
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 4464
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "fail/thread-lock",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 38.1,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1713
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 77
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 125
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "failed",
+     "ms": 1605
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 88
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "failed",
+     "ms": 87
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "failed",
+     "ms": 94
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 93
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "failed",
+     "ms": 59
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "failed",
+     "ms": 58
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1052
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3287
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 677
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 668
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2077
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 125
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 2317
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "fail/approve-only",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 16.6,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1709
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 55
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 160
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 268
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 81
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 81
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 101
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 100
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 53
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1041
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3325
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 696
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 670
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2064
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 96
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 3021
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "fail/one-long-transaction",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 46.5,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1706
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 42
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 151
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 248
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 83
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 83
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 98
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 98
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 54
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 55
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 55
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 55
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 55
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 56
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1034
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 33273
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "failed",
+     "ms": 640
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "failed",
+     "ms": 632
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2035
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 78
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 3121
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "model/gpt-oss-20b",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 15.4,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 1693
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 44
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "failed",
+     "ms": 98
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 220
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 84
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 81
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 99
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 99
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1032
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3362
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 663
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 667
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2060
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 79
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 1956
+    }
+   ]
+  },
+  {
+   "profile": "roomy",
+   "repair": "model/Qwen3.5-9B",
+   "cpus": 2.0,
+   "memory": "2g",
+   "seconds": 111.6,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "failed",
+     "ms": 1606
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "failed",
+     "ms": 16
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "failed",
+     "ms": 16
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "failed",
+     "ms": 65
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 70
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "failed",
+     "ms": 69
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "failed",
+     "ms": 77
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 77
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "failed",
+     "ms": 42
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 42
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 48
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "failed",
+     "ms": 42
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 43
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 47
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "failed",
+     "ms": 20008
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3378
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "failed",
+     "ms": 20346
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "failed",
+     "ms": 20346
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "failed",
+     "ms": 20103
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "failed",
+     "ms": 20010
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 2024
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "reference-solution",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 59.1,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 0,
+   "timed_out": false,
+   "reward": "1",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6304
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 297
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 806
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 2494
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 392
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 304
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 408
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 497
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 290
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 204
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 210
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 286
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 208
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 297
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1120
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3581
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2702
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 2792
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2314
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 497
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 28695
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "unchanged",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 65.3,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6308
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 400
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 600
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "failed",
+     "ms": 1983
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 397
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "failed",
+     "ms": 312
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "failed",
+     "ms": 401
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 402
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "failed",
+     "ms": 290
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 196
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 196
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "failed",
+     "ms": 289
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 195
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 201
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1189
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3412
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2781
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "failed",
+     "ms": 2700
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "failed",
+     "ms": 2192
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 597
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 34200
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "pass/database-trigger",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 60.6,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 0,
+   "timed_out": false,
+   "reward": "1",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6690
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 405
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 691
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 2910
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 488
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 402
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 593
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 415
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 281
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 200
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 200
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 202
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 201
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 202
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1196
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3511
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2889
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 2797
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2398
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 606
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 29012
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "pass/repeatable-read",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 50.1,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 0,
+   "timed_out": false,
+   "reward": "1",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6302
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 302
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 504
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 2403
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 394
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 299
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 401
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 309
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 215
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 179
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 198
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 199
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 197
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 198
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1123
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3588
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2687
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 2695
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2314
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 584
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 20708
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "pass/row-lock",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 48.4,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 0,
+   "timed_out": false,
+   "reward": "1",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6305
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 300
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 586
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 1703
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 305
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 291
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 399
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 305
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 194
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 127
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 132
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 176
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 126
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 177
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1126
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3570
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2614
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 2611
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2303
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 501
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 19986
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "fail/look-again",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 74.4,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6803
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 487
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 606
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "failed",
+     "ms": 2095
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 403
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "failed",
+     "ms": 407
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "failed",
+     "ms": 485
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 411
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "failed",
+     "ms": 215
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 203
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 218
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "failed",
+     "ms": 276
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 213
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 203
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1290
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3414
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2798
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 2792
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2407
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 780
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 40704
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "fail/thread-lock",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 55.7,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6697
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 403
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 605
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "failed",
+     "ms": 2604
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 397
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "failed",
+     "ms": 399
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "failed",
+     "ms": 482
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 405
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "failed",
+     "ms": 287
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 197
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 195
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "failed",
+     "ms": 289
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 196
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 195
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1197
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3407
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2889
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 2799
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2318
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 683
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 23091
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "fail/approve-only",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 59.2,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6408
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 294
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 804
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 2499
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 391
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 394
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 493
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 410
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 221
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 192
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 210
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 200
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 218
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 270
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1095
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "passed",
+     "ms": 3507
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2611
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 2699
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2300
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 491
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 28496
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "fail/one-long-transaction",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 89.5,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6216
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 202
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "passed",
+     "ms": 786
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 2209
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 385
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 213
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 395
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "passed",
+     "ms": 398
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 198
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 199
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "passed",
+     "ms": 204
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 204
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 197
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "passed",
+     "ms": 224
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1096
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 33402
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "failed",
+     "ms": 2710
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "failed",
+     "ms": 2897
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2115
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 320
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "passed",
+     "ms": 29996
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "model/gpt-oss-20b",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 49.1,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "passed",
+     "ms": 6589
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "passed",
+     "ms": 205
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "failed",
+     "ms": 499
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "passed",
+     "ms": 1706
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "passed",
+     "ms": 303
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "passed",
+     "ms": 297
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "passed",
+     "ms": 402
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 406
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "passed",
+     "ms": 200
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "passed",
+     "ms": 206
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 221
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "passed",
+     "ms": 196
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "passed",
+     "ms": 268
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 201
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "passed",
+     "ms": 1115
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3451
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "passed",
+     "ms": 2723
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "passed",
+     "ms": 2717
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "passed",
+     "ms": 2197
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "passed",
+     "ms": 399
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 19682
+    }
+   ]
+  },
+  {
+   "profile": "quarter-cpu",
+   "repair": "model/Qwen3.5-9B",
+   "cpus": 0.25,
+   "memory": "2g",
+   "seconds": 143.5,
+   "exit_code": 0,
+   "oom_killed": false,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": true
+   },
+   "database_started": true,
+   "pytest_exit": 1,
+   "timed_out": false,
+   "reward": "0",
+   "tests": [
+    {
+     "name": "test_outputs.py::test_approve_reject_and_failed_actions",
+     "status": "failed",
+     "ms": 6290
+    },
+    {
+     "name": "test_outputs.py::test_asking_for_the_same_thing_twice_runs_it_twice",
+     "status": "failed",
+     "ms": 97
+    },
+    {
+     "name": "test_outputs.py::test_calls_that_must_be_refused",
+     "status": "failed",
+     "ms": 96
+    },
+    {
+     "name": "test_outputs.py::test_many_people_approving_at_once",
+     "status": "failed",
+     "ms": 597
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[approve-then-reject]",
+     "status": "failed",
+     "ms": 292
+    },
+    {
+     "name": "test_outputs.py::test_approve_and_reject_at_once[reject-then-approve]",
+     "status": "failed",
+     "ms": 294
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[edit-then-approve]",
+     "status": "failed",
+     "ms": 300
+    },
+    {
+     "name": "test_outputs.py::test_edit_and_approve_at_once[approve-then-edit]",
+     "status": "failed",
+     "ms": 318
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[approve]",
+     "status": "failed",
+     "ms": 106
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[reject]",
+     "status": "failed",
+     "ms": 212
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_got_there_first[edit]",
+     "status": "failed",
+     "ms": 273
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[approve]",
+     "status": "failed",
+     "ms": 191
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[reject]",
+     "status": "failed",
+     "ms": 194
+    },
+    {
+     "name": "test_outputs.py::test_another_copy_that_already_finished[edit]",
+     "status": "failed",
+     "ms": 223
+    },
+    {
+     "name": "test_outputs.py::test_a_freeze_that_came_second",
+     "status": "failed",
+     "ms": 20074
+    },
+    {
+     "name": "test_outputs.py::test_an_expiry_check_during_an_approval",
+     "status": "failed",
+     "ms": 3488
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[before]",
+     "status": "failed",
+     "ms": 21403
+    },
+    {
+     "name": "test_outputs.py::test_recover_after_a_crash[after]",
+     "status": "failed",
+     "ms": 21391
+    },
+    {
+     "name": "test_outputs.py::test_recover_while_a_healthy_server_is_still_working",
+     "status": "failed",
+     "ms": 20010
+    },
+    {
+     "name": "test_outputs.py::test_a_slow_action_does_not_hold_up_others",
+     "status": "failed",
+     "ms": 20012
+    },
+    {
+     "name": "test_outputs.py::test_a_busy_day",
+     "status": "failed",
+     "ms": 21651
+    }
+   ]
+  },
+  {
+   "profile": "small-memory",
+   "repair": "reference-solution",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 4.3,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "unchanged",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 4.8,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "pass/database-trigger",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 4.6,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "pass/repeatable-read",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 4.7,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "pass/row-lock",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 4.7,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "fail/look-again",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 4.8,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "fail/thread-lock",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 6.1,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "fail/approve-only",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 6.2,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "fail/one-long-transaction",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 5.0,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "model/gpt-oss-20b",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 12.3,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  },
+  {
+   "profile": "small-memory",
+   "repair": "model/Qwen3.5-9B",
+   "cpus": 2.0,
+   "memory": "160m",
+   "seconds": 5.1,
+   "exit_code": 0,
+   "oom_killed": true,
+   "steps": {
+    "database_checked": true,
+    "grader_started": true,
+    "grader_finished": true,
+    "report_written": false
+   },
+   "database_started": true,
+   "pytest_exit": 137,
+   "timed_out": false,
+   "reward": "0",
+   "tests": null
+  }
+ ]
+}
