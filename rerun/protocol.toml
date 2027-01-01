@@ -1,0 +1,51 @@
+# Same repairs, same grader, three runners. Written before the first run and not changed after it.
+#
+# The question: when a score moves between two runs, how much of the move is the code and how much
+# is the machine it was graded on? Here the code is held fixed, so any move is the machine's.
+
+[workload]
+# Every repair is stored in this repository, so anyone can run exactly this again.
+# The two model repairs are the changes gpt-oss-20b and Qwen3.5-9B left on 31 December 2026.
+repairs = [
+  "reference-solution", "unchanged",
+  "pass/database-trigger", "pass/repeatable-read", "pass/row-lock",
+  "fail/look-again", "fail/thread-lock", "fail/approve-only", "fail/one-long-transaction",
+  "model/gpt-oss-20b", "model/Qwen3.5-9B",
+]
+# The grader's 21 cases, from exam/grader_cases.txt. A task ID is "repair :: case".
+cases = "exam/grader_cases.txt"
+trials_per_profile = 1
+
+# Each profile changes one limit from "roomy", and nothing else. The grader's own limit stays as
+# test.sh sets it: 600 seconds for the whole test run.
+[profiles.roomy]
+cpus = 2.0
+memory = "2g"
+
+[profiles.quarter-cpu]
+cpus = 0.25
+memory = "2g"
+
+[profiles.small-memory]
+cpus = 2.0
+memory = "160m"
+
+[outcomes]
+# Every planned case ends in exactly one of these. Only the first two are scores.
+passed = "the grader ran the case and it passed"
+failed = "the grader ran the case and it failed: a real zero for this repair"
+time_limit = "the grader's 600-second limit stopped the run before this case reported"
+infrastructure = "the runner broke: out of memory, the database never started, or the grader left no report"
+absent = "no trial was recorded for this repair in this profile"
+
+[rules]
+# Fixed before the run.
+# 1. A case counts as scored only if a report lists it once with status passed or failed, the reward
+#    agrees with the report, and the container was not killed for memory.
+# 2. If the container was killed for memory, nothing from that trial is scored, even cases the
+#    report already lists: the grader is a set of races, and a starved machine changes who wins.
+# 3. Two profiles are compared only on task IDs that are scored in both. Everything else is listed,
+#    with a score range: the low end counts every unscored case as failed, the high end as passed.
+# 4. A cohort that is missing a planned task ID, or has one twice, is incomplete, and its average
+#    is not compared with another cohort's.
+# 5. Time per valid trial is the wall time of trials whose cases were all scored.
