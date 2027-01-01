@@ -1,0 +1,57 @@
+# MiniCPM5-15B-A2.5B against gpt-oss-20b
+
+What a dashboard shows, each answer with its own grader:
+  MiniCPM5-15B-A2.5B with the old grader: 6 of 21
+  gpt-oss-20b with the new grader: 15 of 24
+
+The same answers, both graders, on the 19 shared cases that every run settled (19 shared, 3 runs each):
+
+                                 old grader   new grader
+  MiniCPM5-15B-A2.5B                4 of 19      4 of 19
+  gpt-oss-20b                      14 of 19     14 of 19
+
+Model, old grader held fixed:  +10 cases (+52.6 points, 95% interval +31.6 to +73.7)
+Model, new grader held fixed:  +10 cases (+52.6 points, 95% interval +31.6 to +73.7)
+Grader, MiniCPM5-15B-A2.5B held fixed: +0 cases (+0.0 points, 95% interval +0.0 to +0.0)
+Grader, gpt-oss-20b held fixed: +0 cases (+0.0 points, 95% interval +0.0 to +0.0)
+Interaction: +0 cases (+0.0 points, 95% interval +0.0 to +0.0)
+
+Paired, with each grader (wins: only the newer answer passes; losses: only the older one):
+  old grader: 10 wins, 0 losses, 4 both pass, 5 both fail, sign test p = 0.002
+  new grader: 10 wins, 0 losses, 4 both pass, 5 both fail, sign test p = 0.002
+
+By family (wins/losses with the old grader, then the new one; sign test p):
+  one call at a time            1 cases  0/0 p=1.0  0/0 p=1.0
+  calls that arrive together   13 cases  8/0 p=0.008  8/0 p=0.008
+  a server that dies            3 cases  2/0 p=0.5  2/0 p=0.5
+  one slow action               1 cases  0/0 p=1.0  0/0 p=1.0
+  all of it together            1 cases  0/0 p=1.0  0/0 p=1.0
+
+Shared cases that didn't count, by answer and grader:
+  MiniCPM5-15B-A2.5B           old grader: 0 unresolved, 0 missing
+  MiniCPM5-15B-A2.5B           new grader: 0 unresolved, 0 missing
+  gpt-oss-20b                  old grader: 0 unresolved, 0 missing
+  gpt-oss-20b                  new grader: 0 unresolved, 0 missing
+
+Judged differently by the two graders, same answer:
+  none
+
+Reversals (the grader changes who is ahead):
+  none
+
+Not comparable, shown apart (changed requests, changed requirement, or only in one grader):
+  C02 R1: the old grader wants the action to run twice; the new one wants the second request refused
+      MiniCPM5-15B-A2.5B old: pass; MiniCPM5-15B-A2.5B new: fail; gpt-oss-20b old: pass; gpt-oss-20b new: fail
+  C03 S1: the expired approval is no longer part of this case
+      MiniCPM5-15B-A2.5B old: pass; MiniCPM5-15B-A2.5B new: pass; gpt-oss-20b old: fail; gpt-oss-20b new: pass
+  C22 S1: the expired approval from C03, as a case of its own
+      MiniCPM5-15B-A2.5B new: pass; gpt-oss-20b new: fail
+  C23 I1: another busy day
+      MiniCPM5-15B-A2.5B new: fail; gpt-oss-20b new: fail
+  C24 I1: another busy day
+      MiniCPM5-15B-A2.5B new: fail; gpt-oss-20b new: fail
+
+Control: gpt-oss-20b graded twice. Cases where the two gradings disagreed: none. Model effect: 0 and 0.
+Control: the reference solution passes 19 of 19 shared cases with the old grader and 19 with the new one.
+Control: gpt-oss-20b fails the same 6 cases with the old grader as in the exam, in 3 of 3 runs.
+Control: MiniCPM5-15B-A2.5B fails the same 15 cases with the old grader as in the exam, in 3 of 3 runs.

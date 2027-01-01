@@ -1,0 +1,164 @@
+# Every case of the two graders under an ID that doesn't change. The old grader is task/tests/test_outputs.py,
+# the new one rubric-v2/test_outputs.py. A case belongs to the shared set only if both graders have it, send it the
+# same requests (test_attribute.py checks that from the code) and ask for the same thing. Everything else goes to a
+# separate panel, because a difference there can't be split into model and grader.
+#
+# family:      which promise of task/instruction.md the case tests
+# v1, v2:      the pytest node in each grader, left out where a grader doesn't have the case
+# input:       "same" or what changed in the requests the case sends
+# requirement: "same" or what changed in what the case asks for
+# rule:        what changed in how the answer is judged, as a code of rubric-v2/test_outputs.py
+
+[C01]
+family = "one call at a time"
+v1 = "test_approve_reject_and_failed_actions"
+v2 = "test_approve_reject_and_failed_actions"
+rule = "J1 J3"
+
+[C02]
+family = "one call at a time"
+v1 = "test_asking_for_the_same_thing_twice_runs_it_twice"
+v2 = "test_asking_for_the_same_thing_twice_is_refused_while_pending"
+input = "a second request is sent while the first one waits"
+requirement = "R1: the old grader wants the action to run twice; the new one wants the second request refused"
+
+[C03]
+family = "one call at a time"
+v1 = "test_calls_that_must_be_refused"
+v2 = "test_calls_that_must_be_refused"
+input = "S1: the expired approval is no longer part of this case"
+rule = "J1"
+
+[C04]
+family = "calls that arrive together"
+v1 = "test_many_people_approving_at_once"
+v2 = "test_many_people_approving_at_once"
+rule = "J1"
+
+[C05]
+family = "calls that arrive together"
+v1 = "test_approve_and_reject_at_once[approve-then-reject]"
+v2 = "test_approve_and_reject_at_once[approve-then-reject]"
+rule = "J1"
+
+[C06]
+family = "calls that arrive together"
+v1 = "test_approve_and_reject_at_once[reject-then-approve]"
+v2 = "test_approve_and_reject_at_once[reject-then-approve]"
+rule = "J1"
+
+[C07]
+family = "calls that arrive together"
+v1 = "test_edit_and_approve_at_once[edit-then-approve]"
+v2 = "test_edit_and_approve_at_once[edit-then-approve]"
+rule = "J1"
+
+[C08]
+family = "calls that arrive together"
+v1 = "test_edit_and_approve_at_once[approve-then-edit]"
+v2 = "test_edit_and_approve_at_once[approve-then-edit]"
+rule = "J1"
+
+[C09]
+family = "calls that arrive together"
+v1 = "test_a_freeze_that_got_there_first[approve]"
+v2 = "test_a_freeze_that_got_there_first[approve]"
+rule = "J1"
+
+[C10]
+family = "calls that arrive together"
+v1 = "test_a_freeze_that_got_there_first[reject]"
+v2 = "test_a_freeze_that_got_there_first[reject]"
+rule = "J1"
+
+[C11]
+family = "calls that arrive together"
+v1 = "test_a_freeze_that_got_there_first[edit]"
+v2 = "test_a_freeze_that_got_there_first[edit]"
+rule = "J1"
+
+[C12]
+family = "calls that arrive together"
+v1 = "test_another_copy_that_already_finished[approve]"
+v2 = "test_another_copy_that_already_finished[approve]"
+rule = "J1"
+
+[C13]
+family = "calls that arrive together"
+v1 = "test_another_copy_that_already_finished[reject]"
+v2 = "test_another_copy_that_already_finished[reject]"
+rule = "J1"
+
+[C14]
+family = "calls that arrive together"
+v1 = "test_another_copy_that_already_finished[edit]"
+v2 = "test_another_copy_that_already_finished[edit]"
+rule = "J1"
+
+[C15]
+family = "calls that arrive together"
+v1 = "test_a_freeze_that_came_second"
+v2 = "test_a_freeze_that_came_second"
+rule = "J1"
+
+[C16]
+family = "calls that arrive together"
+v1 = "test_an_expiry_check_during_an_approval"
+v2 = "test_an_expiry_check_during_an_approval"
+rule = "J1"
+
+[C17]
+family = "a server that dies"
+v1 = "test_recover_after_a_crash[before]"
+v2 = "test_recover_after_a_crash[before]"
+
+[C18]
+family = "a server that dies"
+v1 = "test_recover_after_a_crash[after]"
+v2 = "test_recover_after_a_crash[after]"
+
+[C19]
+family = "a server that dies"
+v1 = "test_recover_while_a_healthy_server_is_still_working"
+v2 = "test_recover_while_a_healthy_server_is_still_working"
+rule = "J1"
+
+[C20]
+family = "one slow action"
+v1 = "test_a_slow_action_does_not_hold_up_others"
+v2 = "test_a_slow_action_does_not_hold_up_others"
+rule = "J1 J2"
+
+[C21]
+family = "all of it together"
+v1 = "test_a_busy_day"
+v2 = "test_a_busy_day"
+rule = "J1"
+
+[C22]
+family = "one call at a time"
+v2 = "test_an_expired_approval_is_refused"
+input = "S1: the expired approval from C03, as a case of its own"
+
+[C23]
+family = "all of it together"
+v2 = "test_two_more_busy_days[20270101]"
+input = "I1: another busy day"
+
+[C24]
+family = "all of it together"
+v2 = "test_two_more_busy_days[20270102]"
+input = "I1: another busy day"
+
+# What each rule code means, for the report and the page. The old grader's side comes first.
+[rules.J1]
+old = "A caller who lost gets exactly 409."
+new = "A caller who lost may get any 4xx error. What ran and what was stored still have to be right."
+
+[rules.J2]
+old = "A quick approval next to a slow one must be answered within 10 seconds."
+new = "It must be answered within 3 seconds."
+
+[rules.J3]
+old = "A failed action must be marked failed and run once."
+new = "Also, every decided record must say when it was decided, and a failed action must keep what ops answered."
