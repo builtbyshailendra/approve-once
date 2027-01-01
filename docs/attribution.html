@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>approve-once: the model or the grader?</title>
+<meta name="description" content="A new model and a new grader shipped on the same day, and the score went up. Hold one of them still and see which did it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f8df6d'/%3E%3Crect x='4' y='10' width='24' height='13' rx='2.5' fill='none' stroke='%23c8202f' stroke-width='3' transform='rotate(-12 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  main { max-width: 1040px; }
+  section { padding: 30px 0 10px; border-top: 3px solid var(--ink); margin-top: 34px; }
+  .grid { display: grid; grid-template-columns: minmax(120px, 1.2fr) 1fr 1fr; gap: 10px; align-items: stretch; max-width: 720px; margin: 22px 0 12px; }
+  .grid .axis { font-weight: 750; align-self: end; padding-bottom: 6px; }
+  .grid .who { font-weight: 750; align-self: center; }
+  .cell { background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; padding: 14px 16px 12px; text-align: left; box-shadow: 0 1px 2px #0003; }
+  .cell b { display: block; font: 700 34px/1 var(--typed); }
+  .cell small { color: var(--quiet); font-size: 15px; }
+  .cell[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .cell[aria-pressed="true"] small { color: #ffffffcc; }
+  .cell.from { outline: 3px dashed var(--blue); outline-offset: 3px; }
+  .cell:disabled { opacity: 0.45; cursor: not-allowed; }
+  #step { min-height: 3.2em; font-size: 20px; font-weight: 600; max-width: 38em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; padding: 0; list-style: none; }
+  .chips button { background: var(--paper); border: 2px solid var(--ink); border-radius: 3px; padding: 4px 10px 3px; font: 700 16px/1.3 var(--typed); }
+  .chips button.up { border-color: var(--blue); color: var(--blue); }
+  .chips button.down { border-color: var(--red); color: var(--red); }
+  #case { background: var(--paper); padding: 18px 22px 10px; box-shadow: 0 1px 2px #0003, 0 12px 26px -12px #0008; max-width: 720px; }
+  #case h3 { font-family: var(--typed); }
+  #case table, .panel { border-collapse: collapse; margin: 8px 0 14px; }
+  #case td, #case th, .panel td, .panel th { border-bottom: 1px solid var(--rule); padding: 6px 12px 5px 0; text-align: left; vertical-align: top; font-size: 16px; }
+  .pass { color: var(--blue); font-weight: 700; } .fail { color: var(--red); font-weight: 700; } .none { color: var(--quiet); }
+  .panel button { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 4px; font-family: var(--typed); font-weight: 700; }
+  .rule { border-left: 4px solid var(--ink); padding-left: 12px; margin: 0 0 12px; }
+  .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 900px; }
+  .numbers div { background: var(--paper); padding: 12px 16px 8px; box-shadow: 0 1px 2px #0003; }
+  .numbers b { display: block; font: 700 26px/1.1 var(--typed); }
+  .numbers span { font-size: 15px; color: var(--quiet); }
+</style>
+</head>
+<body>
+<header style="display:block; padding:56px 0 20px">
+  <h1>The model, or the&nbsp;grader?</h1>
+  <p class="lead" id="lead"></p>
+  <p>Both changed on the same day: a new model wrote the repair, and a new version of the hidden grader judged it. The dashboard compares each answer with its own grader, so it can't tell you which change moved the score. Here every answer is graded by both graders, three times each, on the cases they share.</p>
+</header>
+
+<main>
+<section aria-labelledby="grid-title">
+  <h2 id="grid-title">Change one thing at a time</h2>
+  <p>You start at last release: the old model with the old grader. Step along a row to change only the grader, or down a column to change only the model. A diagonal step changes both at once, and that is what the dashboard did.</p>
+  <div class="grid" id="grid" role="group" aria-label="Two answers, two graders"></div>
+  <p id="step" aria-live="polite"></p>
+  <ul class="chips" id="flips" aria-label="Cases that changed in this step"></ul>
+  <div id="case" hidden></div>
+</section>
+
+<section aria-labelledby="numbers-title">
+  <h2 id="numbers-title">What the step sizes add up to</h2>
+  <div class="numbers" id="numbers"></div>
+  <p id="control" style="margin-top:16px"></p>
+</section>
+
+<section aria-labelledby="apart-title">
+  <h2 id="apart-title">Kept apart</h2>
+  <p>These cases changed their requests or what they ask for, or exist in only one grader. A difference here can't be split into model and grader, so no score above uses them. In C03, the old grader puts last release ahead and the new one calls it a tie, only because part of the case moved out into C22.</p>
+  <div class="scroll"><table class="panel" id="panel"></table></div>
+</section>
+
+<section aria-labelledby="how-title" class="words">
+  <h2 id="how-title">How it was counted</h2>
+  <p>Every case has an ID that stays the same across both graders. A case is shared only if both graders have it, send it exactly the same requests and ask for the same thing. A check compares the code of each shared case in the two graders with every assert taken out, so a changed request can't slip into the comparison.</p>
+  <p>A case counts for an answer only if at least two of its three runs reported it and all of them agree. Runs that disagree leave it unresolved, and too few reports leave it missing. Both stay visible, and neither is counted as a fail. The new grader is made up, the two answers are real: what MiniCPM5 and gpt-oss-20b left behind in the exam on 31 December 2026.</p>
+  <p class="links"><a href="https://github.com/builtbyshailendra/approve-once/tree/main/attribution">Code and results</a> <a href="index.html">The exam itself</a></p>
+</section>
+</main>
+<script src="attribution-data.js"></script>
+<script>
+(() => {
+  const { result: R, control: C } = window.ATTRIBUTION;
+  const answers = [R.older, R.newer], graders = ["old", "new"];
+  const key = (a, g) => (a === 0 ? "older_" : "newer_") + g;
+  const n = R.common;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const head = Object.fromEntries(R.headline.map((h) => [h.answer, h]));
+  const pct = (h) => Math.round((100 * h.pass) / h.cases);
+  const o = head[R.older], w = head[R.newer];
+  $("lead").textContent = `The dashboard went from ${o.pass} of ${o.cases} (${pct(o)}%) to ${w.pass} of ${w.cases} (${pct(w)}%).`;
+
+  let from = [0, 0], at = [0, 0];
+  const mark = (v) => el("span", { className: v ? "pass" : "fail", textContent: v ? "pass" : "fail" });
+  const grid = $("grid");
+
+  function render() {
+    grid.replaceChildren(el("span"), ...graders.map((g) => el("span", { className: "axis", textContent: `${g} grader` })));
+    answers.forEach((name, a) => {
+      grid.append(el("span", { className: "who", textContent: name }));
+      graders.forEach((g, gi) => {
+        const same = at[0] === a && at[1] === gi;
+        const neighbour = (at[0] === a) !== (at[1] === gi);
+        const b = el("button", { type: "button", className: "cell" + (from[0] === a && from[1] === gi && !same ? " from" : "") },
+          el("b", { textContent: `${R.scores[key(a, g)]}` }), el("small", { textContent: `of ${n} shared cases` }));
+        b.setAttribute("aria-pressed", same);
+        b.setAttribute("aria-label", `${name}, ${g} grader: ${R.scores[key(a, g)]} of ${n}`);
+        b.disabled = !same && !neighbour;
+        if (b.disabled) b.title = "That changes both at once.";
+        b.onclick = () => { if (!same) { from = at; at = [a, gi]; step(); render(); } };
+        grid.append(b);
+      });
+    });
+  }
+
+  function step() {
+    const [fa, fg] = from, [ta, tg] = at;
+    const k1 = key(fa, graders[fg]), k2 = key(ta, graders[tg]);
+    const changed = R.per_case.filter((c) => c[k1] !== c[k2]);
+    const what = fa === ta ? `Only the grader changed, for ${answers[ta]}.` : `Only the model changed, with the ${graders[tg]} grader.`;
+    const diff = R.scores[k2] - R.scores[k1];
+    $("step").textContent = `${what} ${diff >= 0 ? "+" : ""}${diff} cases. ` +
+      (changed.length ? `${changed.length} of them changed:` : "Not one case was judged differently.");
+    $("flips").replaceChildren(...changed.map((c) => el("li", {}, el("button", {
+      type: "button", className: c[k2] ? "up" : "down", textContent: `${c.id} ${c[k2] ? "↑" : "↓"}`, onclick: () => show(c.id),
+    }))));
+  }
+
+  function show(id) {
+    const c = R.cases[id], row = R.per_case.find((r) => r.id === id);
+    const box = $("case");
+    box.hidden = false;
+    const cell = (a, g) => {
+      if (row) return mark(row[key(a, g)]);
+      const p = R.panel.find((x) => x.id === id && x.answer === answers[a] && x.grader === g);
+      return p ? (p.outcome === "pass" || p.outcome === "fail" ? mark(p.outcome === "pass") : el("span", { className: "none", textContent: p.outcome }))
+        : el("span", { className: "none", textContent: "no such case" });
+    };
+    const rules = (c.rule || "").split(" ").filter(Boolean).map((code) => el("div", { className: "rule" },
+      el("p", {}, el("b", { textContent: `${code}, old grader: ` }), R.rules[code].old),
+      el("p", {}, el("b", { textContent: `${code}, new grader: ` }), R.rules[code].new)));
+    const changes = [["What it sends", c.input], ["What it asks for", c.requirement]].filter(([, v]) => v !== "same")
+      .map(([label, v]) => el("div", { className: "rule" }, el("p", {}, el("b", { textContent: `${label} changed: ` }), v)));
+    box.replaceChildren(
+      el("h3", { textContent: `${id}: ${c.v2 || c.v1}` }),
+      el("p", { textContent: c.family + (c.v1 && c.v2 && c.v1 !== c.v2 ? `. The old grader called it ${c.v1}.` : ".") }),
+      el("table", {}, el("tr", {}, el("th"), ...graders.map((g) => el("th", { textContent: `${g} grader` }))),
+        ...answers.map((name, a) => el("tr", {}, el("th", { textContent: name }), ...graders.map((g) => el("td", {}, cell(a, g)))))),
+      ...changes, ...rules,
+      rules.length || changes.length ? "" : el("p", { textContent: "Nothing about this case changed between the graders." }));
+    box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  const e = (x) => `${x.cases >= 0 ? "+" : ""}${x.cases} cases`;
+  const ci = (x) => `95% interval ${x.interval_points[0]} to ${x.interval_points[1]} points`;
+  $("numbers").append(
+    el("div", {}, el("b", { textContent: e(R.model_effect["old grader"]) }), el("span", { textContent: `Model, old grader held still. ${ci(R.model_effect["old grader"])}` })),
+    el("div", {}, el("b", { textContent: e(R.model_effect["new grader"]) }), el("span", { textContent: `Model, new grader held still. ${ci(R.model_effect["new grader"])}` })),
+    el("div", {}, el("b", { textContent: `${e(R.grader_effect[R.older])} / ${e(R.grader_effect[R.newer])}` }), el("span", { textContent: "Grader, each answer held still" })),
+    el("div", {}, el("b", { textContent: e(R.interaction) }), el("span", { textContent: "How much the model's gain depends on the grader" })));
+  const p = R.paired.find((x) => x.grader === "old");
+  $("control").textContent = `With either grader, the new model wins ${p.wins} cases and loses ${p.losses} (sign test p = ${p.p}); ` +
+    `${p.both_pass} pass for both and ${p.both_fail} fail for both. ` +
+    (C ? `The same gpt-oss-20b answer, graded a second time under another name, differs from itself in ${C.noise.length} cases, so it shows no model gain.` : "");
+
+  const seen = new Map();
+  R.panel.forEach((x) => { if (!seen.has(x.id)) seen.set(x.id, []); seen.get(x.id).push(x); });
+  const table = $("panel");
+  table.append(el("tr", {}, el("th", { textContent: "Case" }), el("th", { textContent: "Why it's apart" }),
+    ...answers.flatMap((name) => graders.map((g) => el("th", { textContent: `${name}, ${g}` })))));
+  for (const [id, xs] of seen) {
+    const c = R.cases[id];
+    const why = c.requirement !== "same" ? c.requirement : c.input !== "same" ? c.input : "only in one grader";
+    table.append(el("tr", {}, el("td", {}, el("button", { type: "button", textContent: id, onclick: () => show(id) })), el("td", { textContent: why }),
+      ...answers.flatMap((name) => graders.map((g) => {
+        const x = xs.find((y) => y.answer === name && y.grader === g);
+        return el("td", {}, x ? (x.outcome === "pass" || x.outcome === "fail" ? mark(x.outcome === "pass") : el("span", { className: "none", textContent: x.outcome })) : el("span", { className: "none", textContent: "—" }));
+      }))));
+  }
+  render();
+  $("step").textContent = "Press the grader to the right, or the model below.";
+})();
+</script>
+</body>
+</html>

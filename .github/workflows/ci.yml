@@ -54,3 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 exam/test_check.py
+      - name: the model-or-grader split, from the stored runs
+        run: |
+          python3 attribution/test_attribute.py
+          python3 attribution/attribute.py

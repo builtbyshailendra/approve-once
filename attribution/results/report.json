@@ -1,0 +1,1457 @@
+{
+ "result": {
+  "older": "MiniCPM5-15B-A2.5B",
+  "newer": "gpt-oss-20b",
+  "identical_answers": false,
+  "answers": {
+   "MiniCPM5-15B-A2.5B": "21ccb3d7a6088c66",
+   "gpt-oss-20b": "93f897b07bcbc46e"
+  },
+  "repeats": 3,
+  "shared": 19,
+  "common": 19,
+  "scores": {
+   "older_old": 4,
+   "older_new": 4,
+   "newer_old": 14,
+   "newer_new": 14
+  },
+  "model_effect": {
+   "old grader": {
+    "cases": 10,
+    "points": 52.6,
+    "interval_points": [
+     31.6,
+     73.7
+    ]
+   },
+   "new grader": {
+    "cases": 10,
+    "points": 52.6,
+    "interval_points": [
+     31.6,
+     73.7
+    ]
+   }
+  },
+  "grader_effect": {
+   "MiniCPM5-15B-A2.5B": {
+    "cases": 0,
+    "points": 0.0,
+    "interval_points": [
+     0.0,
+     0.0
+    ]
+   },
+   "gpt-oss-20b": {
+    "cases": 0,
+    "points": 0.0,
+    "interval_points": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "interaction": {
+   "cases": 0,
+   "points": 0.0,
+   "interval_points": [
+    0.0,
+    0.0
+   ]
+  },
+  "headline": [
+   {
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "old",
+    "cases": 21,
+    "pass": 6,
+    "unclear": 0
+   },
+   {
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "cases": 24,
+    "pass": 15,
+    "unclear": 0
+   }
+  ],
+  "coverage": [
+   {
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "old",
+    "pass": 4,
+    "fail": 15,
+    "unresolved": 0,
+    "missing": 0
+   },
+   {
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "new",
+    "pass": 4,
+    "fail": 15,
+    "unresolved": 0,
+    "missing": 0
+   },
+   {
+    "answer": "gpt-oss-20b",
+    "grader": "old",
+    "pass": 14,
+    "fail": 5,
+    "unresolved": 0,
+    "missing": 0
+   },
+   {
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "pass": 14,
+    "fail": 5,
+    "unresolved": 0,
+    "missing": 0
+   }
+  ],
+  "left_out": [],
+  "paired": [
+   {
+    "grader": "old",
+    "wins": 10,
+    "losses": 0,
+    "both_pass": 4,
+    "both_fail": 5,
+    "p": 0.002
+   },
+   {
+    "grader": "new",
+    "wins": 10,
+    "losses": 0,
+    "both_pass": 4,
+    "both_fail": 5,
+    "p": 0.002
+   }
+  ],
+  "families": [
+   {
+    "family": "one call at a time",
+    "cases": 1,
+    "wins_old": 0,
+    "losses_old": 0,
+    "wins_new": 0,
+    "losses_new": 0,
+    "p_old": 1.0,
+    "p_new": 1.0
+   },
+   {
+    "family": "calls that arrive together",
+    "cases": 13,
+    "wins_old": 8,
+    "losses_old": 0,
+    "wins_new": 8,
+    "losses_new": 0,
+    "p_old": 0.008,
+    "p_new": 0.008
+   },
+   {
+    "family": "a server that dies",
+    "cases": 3,
+    "wins_old": 2,
+    "losses_old": 0,
+    "wins_new": 2,
+    "losses_new": 0,
+    "p_old": 0.5,
+    "p_new": 0.5
+   },
+   {
+    "family": "one slow action",
+    "cases": 1,
+    "wins_old": 0,
+    "losses_old": 0,
+    "wins_new": 0,
+    "losses_new": 0,
+    "p_old": 1.0,
+    "p_new": 1.0
+   },
+   {
+    "family": "all of it together",
+    "cases": 1,
+    "wins_old": 0,
+    "losses_old": 0,
+    "wins_new": 0,
+    "losses_new": 0,
+    "p_old": 1.0,
+    "p_new": 1.0
+   }
+  ],
+  "changed_judgments": [],
+  "reversals": [],
+  "panel": [
+   {
+    "id": "C02",
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "old",
+    "outcome": "pass"
+   },
+   {
+    "id": "C02",
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C02",
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "answer": "gpt-oss-20b",
+    "grader": "old",
+    "outcome": "pass"
+   },
+   {
+    "id": "C02",
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C03",
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "old",
+    "outcome": "pass"
+   },
+   {
+    "id": "C03",
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "new",
+    "outcome": "pass"
+   },
+   {
+    "id": "C03",
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "old",
+    "outcome": "fail"
+   },
+   {
+    "id": "C03",
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "pass"
+   },
+   {
+    "id": "C22",
+    "family": "one call at a time",
+    "v1": null,
+    "v2": "test_an_expired_approval_is_refused",
+    "input": "S1: the expired approval from C03, as a case of its own",
+    "requirement": "same",
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "new",
+    "outcome": "pass"
+   },
+   {
+    "id": "C22",
+    "family": "one call at a time",
+    "v1": null,
+    "v2": "test_an_expired_approval_is_refused",
+    "input": "S1: the expired approval from C03, as a case of its own",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C23",
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270101]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C23",
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270101]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C24",
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270102]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "answer": "MiniCPM5-15B-A2.5B",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C24",
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270102]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "fail"
+   }
+  ],
+  "noise": [],
+  "per_case": [
+   {
+    "id": "C01",
+    "family": "one call at a time",
+    "rule": "J1 J3",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C04",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C05",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C06",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C07",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C08",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   },
+   {
+    "id": "C09",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C10",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C11",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   },
+   {
+    "id": "C12",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C13",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C14",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   },
+   {
+    "id": "C15",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C16",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   },
+   {
+    "id": "C17",
+    "family": "a server that dies",
+    "rule": "",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C18",
+    "family": "a server that dies",
+    "rule": "",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C19",
+    "family": "a server that dies",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C20",
+    "family": "one slow action",
+    "rule": "J1 J2",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C21",
+    "family": "all of it together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   }
+  ],
+  "rules": {
+   "J1": {
+    "old": "A caller who lost gets exactly 409.",
+    "new": "A caller who lost may get any 4xx error. What ran and what was stored still have to be right."
+   },
+   "J2": {
+    "old": "A quick approval next to a slow one must be answered within 10 seconds.",
+    "new": "It must be answered within 3 seconds."
+   },
+   "J3": {
+    "old": "A failed action must be marked failed and run once.",
+    "new": "Also, every decided record must say when it was decided, and a failed action must keep what ops answered."
+   }
+  },
+  "cases": {
+   "C01": {
+    "family": "one call at a time",
+    "v1": "test_approve_reject_and_failed_actions",
+    "v2": "test_approve_reject_and_failed_actions",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1 J3"
+   },
+   "C02": {
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "rule": ""
+   },
+   "C03": {
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C04": {
+    "family": "calls that arrive together",
+    "v1": "test_many_people_approving_at_once",
+    "v2": "test_many_people_approving_at_once",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C05": {
+    "family": "calls that arrive together",
+    "v1": "test_approve_and_reject_at_once[approve-then-reject]",
+    "v2": "test_approve_and_reject_at_once[approve-then-reject]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C06": {
+    "family": "calls that arrive together",
+    "v1": "test_approve_and_reject_at_once[reject-then-approve]",
+    "v2": "test_approve_and_reject_at_once[reject-then-approve]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C07": {
+    "family": "calls that arrive together",
+    "v1": "test_edit_and_approve_at_once[edit-then-approve]",
+    "v2": "test_edit_and_approve_at_once[edit-then-approve]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C08": {
+    "family": "calls that arrive together",
+    "v1": "test_edit_and_approve_at_once[approve-then-edit]",
+    "v2": "test_edit_and_approve_at_once[approve-then-edit]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C09": {
+    "family": "calls that arrive together",
+    "v1": "test_a_freeze_that_got_there_first[approve]",
+    "v2": "test_a_freeze_that_got_there_first[approve]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C10": {
+    "family": "calls that arrive together",
+    "v1": "test_a_freeze_that_got_there_first[reject]",
+    "v2": "test_a_freeze_that_got_there_first[reject]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C11": {
+    "family": "calls that arrive together",
+    "v1": "test_a_freeze_that_got_there_first[edit]",
+    "v2": "test_a_freeze_that_got_there_first[edit]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C12": {
+    "family": "calls that arrive together",
+    "v1": "test_another_copy_that_already_finished[approve]",
+    "v2": "test_another_copy_that_already_finished[approve]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C13": {
+    "family": "calls that arrive together",
+    "v1": "test_another_copy_that_already_finished[reject]",
+    "v2": "test_another_copy_that_already_finished[reject]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C14": {
+    "family": "calls that arrive together",
+    "v1": "test_another_copy_that_already_finished[edit]",
+    "v2": "test_another_copy_that_already_finished[edit]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C15": {
+    "family": "calls that arrive together",
+    "v1": "test_a_freeze_that_came_second",
+    "v2": "test_a_freeze_that_came_second",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C16": {
+    "family": "calls that arrive together",
+    "v1": "test_an_expiry_check_during_an_approval",
+    "v2": "test_an_expiry_check_during_an_approval",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C17": {
+    "family": "a server that dies",
+    "v1": "test_recover_after_a_crash[before]",
+    "v2": "test_recover_after_a_crash[before]",
+    "input": "same",
+    "requirement": "same",
+    "rule": ""
+   },
+   "C18": {
+    "family": "a server that dies",
+    "v1": "test_recover_after_a_crash[after]",
+    "v2": "test_recover_after_a_crash[after]",
+    "input": "same",
+    "requirement": "same",
+    "rule": ""
+   },
+   "C19": {
+    "family": "a server that dies",
+    "v1": "test_recover_while_a_healthy_server_is_still_working",
+    "v2": "test_recover_while_a_healthy_server_is_still_working",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C20": {
+    "family": "one slow action",
+    "v1": "test_a_slow_action_does_not_hold_up_others",
+    "v2": "test_a_slow_action_does_not_hold_up_others",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1 J2"
+   },
+   "C21": {
+    "family": "all of it together",
+    "v1": "test_a_busy_day",
+    "v2": "test_a_busy_day",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C22": {
+    "family": "one call at a time",
+    "v1": null,
+    "v2": "test_an_expired_approval_is_refused",
+    "input": "S1: the expired approval from C03, as a case of its own",
+    "requirement": "same",
+    "rule": ""
+   },
+   "C23": {
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270101]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "rule": ""
+   },
+   "C24": {
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270102]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "rule": ""
+   }
+  }
+ },
+ "control": {
+  "older": "gpt-oss-20b",
+  "newer": "gpt-oss-20b, graded again",
+  "identical_answers": true,
+  "answers": {
+   "gpt-oss-20b": "93f897b07bcbc46e",
+   "gpt-oss-20b, graded again": "93f897b07bcbc46e"
+  },
+  "repeats": 3,
+  "shared": 19,
+  "common": 19,
+  "scores": {
+   "older_old": 14,
+   "older_new": 14,
+   "newer_old": 14,
+   "newer_new": 14
+  },
+  "model_effect": {
+   "old grader": {
+    "cases": 0,
+    "points": 0.0,
+    "interval_points": [
+     0.0,
+     0.0
+    ]
+   },
+   "new grader": {
+    "cases": 0,
+    "points": 0.0,
+    "interval_points": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "grader_effect": {
+   "gpt-oss-20b": {
+    "cases": 0,
+    "points": 0.0,
+    "interval_points": [
+     0.0,
+     0.0
+    ]
+   },
+   "gpt-oss-20b, graded again": {
+    "cases": 0,
+    "points": 0.0,
+    "interval_points": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "interaction": {
+   "cases": 0,
+   "points": 0.0,
+   "interval_points": [
+    0.0,
+    0.0
+   ]
+  },
+  "headline": [
+   {
+    "answer": "gpt-oss-20b",
+    "grader": "old",
+    "cases": 21,
+    "pass": 15,
+    "unclear": 0
+   },
+   {
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "new",
+    "cases": 24,
+    "pass": 15,
+    "unclear": 0
+   }
+  ],
+  "coverage": [
+   {
+    "answer": "gpt-oss-20b",
+    "grader": "old",
+    "pass": 14,
+    "fail": 5,
+    "unresolved": 0,
+    "missing": 0
+   },
+   {
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "pass": 14,
+    "fail": 5,
+    "unresolved": 0,
+    "missing": 0
+   },
+   {
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "old",
+    "pass": 14,
+    "fail": 5,
+    "unresolved": 0,
+    "missing": 0
+   },
+   {
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "new",
+    "pass": 14,
+    "fail": 5,
+    "unresolved": 0,
+    "missing": 0
+   }
+  ],
+  "left_out": [],
+  "paired": [
+   {
+    "grader": "old",
+    "wins": 0,
+    "losses": 0,
+    "both_pass": 14,
+    "both_fail": 5,
+    "p": 1.0
+   },
+   {
+    "grader": "new",
+    "wins": 0,
+    "losses": 0,
+    "both_pass": 14,
+    "both_fail": 5,
+    "p": 1.0
+   }
+  ],
+  "families": [
+   {
+    "family": "one call at a time",
+    "cases": 1,
+    "wins_old": 0,
+    "losses_old": 0,
+    "wins_new": 0,
+    "losses_new": 0,
+    "p_old": 1.0,
+    "p_new": 1.0
+   },
+   {
+    "family": "calls that arrive together",
+    "cases": 13,
+    "wins_old": 0,
+    "losses_old": 0,
+    "wins_new": 0,
+    "losses_new": 0,
+    "p_old": 1.0,
+    "p_new": 1.0
+   },
+   {
+    "family": "a server that dies",
+    "cases": 3,
+    "wins_old": 0,
+    "losses_old": 0,
+    "wins_new": 0,
+    "losses_new": 0,
+    "p_old": 1.0,
+    "p_new": 1.0
+   },
+   {
+    "family": "one slow action",
+    "cases": 1,
+    "wins_old": 0,
+    "losses_old": 0,
+    "wins_new": 0,
+    "losses_new": 0,
+    "p_old": 1.0,
+    "p_new": 1.0
+   },
+   {
+    "family": "all of it together",
+    "cases": 1,
+    "wins_old": 0,
+    "losses_old": 0,
+    "wins_new": 0,
+    "losses_new": 0,
+    "p_old": 1.0,
+    "p_new": 1.0
+   }
+  ],
+  "changed_judgments": [],
+  "reversals": [],
+  "panel": [
+   {
+    "id": "C02",
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "answer": "gpt-oss-20b",
+    "grader": "old",
+    "outcome": "pass"
+   },
+   {
+    "id": "C02",
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C02",
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "old",
+    "outcome": "pass"
+   },
+   {
+    "id": "C02",
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C03",
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "old",
+    "outcome": "fail"
+   },
+   {
+    "id": "C03",
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "pass"
+   },
+   {
+    "id": "C03",
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "old",
+    "outcome": "fail"
+   },
+   {
+    "id": "C03",
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "new",
+    "outcome": "pass"
+   },
+   {
+    "id": "C22",
+    "family": "one call at a time",
+    "v1": null,
+    "v2": "test_an_expired_approval_is_refused",
+    "input": "S1: the expired approval from C03, as a case of its own",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C22",
+    "family": "one call at a time",
+    "v1": null,
+    "v2": "test_an_expired_approval_is_refused",
+    "input": "S1: the expired approval from C03, as a case of its own",
+    "requirement": "same",
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C23",
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270101]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C23",
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270101]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C24",
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270102]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "answer": "gpt-oss-20b",
+    "grader": "new",
+    "outcome": "fail"
+   },
+   {
+    "id": "C24",
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270102]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "answer": "gpt-oss-20b, graded again",
+    "grader": "new",
+    "outcome": "fail"
+   }
+  ],
+  "noise": [],
+  "per_case": [
+   {
+    "id": "C01",
+    "family": "one call at a time",
+    "rule": "J1 J3",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C04",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C05",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C06",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C07",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C08",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   },
+   {
+    "id": "C09",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C10",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C11",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   },
+   {
+    "id": "C12",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C13",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C14",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   },
+   {
+    "id": "C15",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C16",
+    "family": "calls that arrive together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   },
+   {
+    "id": "C17",
+    "family": "a server that dies",
+    "rule": "",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C18",
+    "family": "a server that dies",
+    "rule": "",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C19",
+    "family": "a server that dies",
+    "rule": "J1",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C20",
+    "family": "one slow action",
+    "rule": "J1 J2",
+    "older_old": 1,
+    "older_new": 1,
+    "newer_old": 1,
+    "newer_new": 1
+   },
+   {
+    "id": "C21",
+    "family": "all of it together",
+    "rule": "J1",
+    "older_old": 0,
+    "older_new": 0,
+    "newer_old": 0,
+    "newer_new": 0
+   }
+  ],
+  "rules": {
+   "J1": {
+    "old": "A caller who lost gets exactly 409.",
+    "new": "A caller who lost may get any 4xx error. What ran and what was stored still have to be right."
+   },
+   "J2": {
+    "old": "A quick approval next to a slow one must be answered within 10 seconds.",
+    "new": "It must be answered within 3 seconds."
+   },
+   "J3": {
+    "old": "A failed action must be marked failed and run once.",
+    "new": "Also, every decided record must say when it was decided, and a failed action must keep what ops answered."
+   }
+  },
+  "cases": {
+   "C01": {
+    "family": "one call at a time",
+    "v1": "test_approve_reject_and_failed_actions",
+    "v2": "test_approve_reject_and_failed_actions",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1 J3"
+   },
+   "C02": {
+    "family": "one call at a time",
+    "v1": "test_asking_for_the_same_thing_twice_runs_it_twice",
+    "v2": "test_asking_for_the_same_thing_twice_is_refused_while_pending",
+    "input": "a second request is sent while the first one waits",
+    "requirement": "R1: the old grader wants the action to run twice; the new one wants the second request refused",
+    "rule": ""
+   },
+   "C03": {
+    "family": "one call at a time",
+    "v1": "test_calls_that_must_be_refused",
+    "v2": "test_calls_that_must_be_refused",
+    "input": "S1: the expired approval is no longer part of this case",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C04": {
+    "family": "calls that arrive together",
+    "v1": "test_many_people_approving_at_once",
+    "v2": "test_many_people_approving_at_once",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C05": {
+    "family": "calls that arrive together",
+    "v1": "test_approve_and_reject_at_once[approve-then-reject]",
+    "v2": "test_approve_and_reject_at_once[approve-then-reject]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C06": {
+    "family": "calls that arrive together",
+    "v1": "test_approve_and_reject_at_once[reject-then-approve]",
+    "v2": "test_approve_and_reject_at_once[reject-then-approve]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C07": {
+    "family": "calls that arrive together",
+    "v1": "test_edit_and_approve_at_once[edit-then-approve]",
+    "v2": "test_edit_and_approve_at_once[edit-then-approve]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C08": {
+    "family": "calls that arrive together",
+    "v1": "test_edit_and_approve_at_once[approve-then-edit]",
+    "v2": "test_edit_and_approve_at_once[approve-then-edit]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C09": {
+    "family": "calls that arrive together",
+    "v1": "test_a_freeze_that_got_there_first[approve]",
+    "v2": "test_a_freeze_that_got_there_first[approve]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C10": {
+    "family": "calls that arrive together",
+    "v1": "test_a_freeze_that_got_there_first[reject]",
+    "v2": "test_a_freeze_that_got_there_first[reject]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C11": {
+    "family": "calls that arrive together",
+    "v1": "test_a_freeze_that_got_there_first[edit]",
+    "v2": "test_a_freeze_that_got_there_first[edit]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C12": {
+    "family": "calls that arrive together",
+    "v1": "test_another_copy_that_already_finished[approve]",
+    "v2": "test_another_copy_that_already_finished[approve]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C13": {
+    "family": "calls that arrive together",
+    "v1": "test_another_copy_that_already_finished[reject]",
+    "v2": "test_another_copy_that_already_finished[reject]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C14": {
+    "family": "calls that arrive together",
+    "v1": "test_another_copy_that_already_finished[edit]",
+    "v2": "test_another_copy_that_already_finished[edit]",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C15": {
+    "family": "calls that arrive together",
+    "v1": "test_a_freeze_that_came_second",
+    "v2": "test_a_freeze_that_came_second",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C16": {
+    "family": "calls that arrive together",
+    "v1": "test_an_expiry_check_during_an_approval",
+    "v2": "test_an_expiry_check_during_an_approval",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C17": {
+    "family": "a server that dies",
+    "v1": "test_recover_after_a_crash[before]",
+    "v2": "test_recover_after_a_crash[before]",
+    "input": "same",
+    "requirement": "same",
+    "rule": ""
+   },
+   "C18": {
+    "family": "a server that dies",
+    "v1": "test_recover_after_a_crash[after]",
+    "v2": "test_recover_after_a_crash[after]",
+    "input": "same",
+    "requirement": "same",
+    "rule": ""
+   },
+   "C19": {
+    "family": "a server that dies",
+    "v1": "test_recover_while_a_healthy_server_is_still_working",
+    "v2": "test_recover_while_a_healthy_server_is_still_working",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C20": {
+    "family": "one slow action",
+    "v1": "test_a_slow_action_does_not_hold_up_others",
+    "v2": "test_a_slow_action_does_not_hold_up_others",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1 J2"
+   },
+   "C21": {
+    "family": "all of it together",
+    "v1": "test_a_busy_day",
+    "v2": "test_a_busy_day",
+    "input": "same",
+    "requirement": "same",
+    "rule": "J1"
+   },
+   "C22": {
+    "family": "one call at a time",
+    "v1": null,
+    "v2": "test_an_expired_approval_is_refused",
+    "input": "S1: the expired approval from C03, as a case of its own",
+    "requirement": "same",
+    "rule": ""
+   },
+   "C23": {
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270101]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "rule": ""
+   },
+   "C24": {
+    "family": "all of it together",
+    "v1": null,
+    "v2": "test_two_more_busy_days[20270102]",
+    "input": "I1: another busy day",
+    "requirement": "same",
+    "rule": ""
+   }
+  }
+ },
+ "sanity": {
+  "scores": {
+   "older_old": 4,
+   "older_new": 4,
+   "newer_old": 19,
+   "newer_new": 19
+  },
+  "common": 19
+ }
+}

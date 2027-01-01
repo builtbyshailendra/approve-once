@@ -91,6 +91,27 @@ Before that, gpt-oss-20b had one attempt of two hours with another agent program
 
 Settings: Harbor 0.32.0, mini-swe-agent 3.1.0, llama.cpp b13849, 4-bit model files, 40,960 tokens of context. [All settings and results](exam/results/2026-12-31). To let other models try, start the `exam` workflow in a fork. It needs no key and costs nothing in a public repository.
 
+## Was it the model or the grader?
+
+Say a new model and a new version of the hidden grader ship on the same day. The dashboard grades each answer with its own grader and goes from 6 of 21 (29%) to 15 of 24 (63%). Which of the two changes did that? [`attribution/`](attribution) grades both answers with both graders and holds one of them still at a time. **[Try it in your browser](https://builtbyshailendra.github.io/approve-once/attribution.html).**
+
+The answers are real: what MiniCPM5 (it left the code as it was) and gpt-oss-20b left behind above. The new grader is made up, the kind of change a team might ship. It judges three things differently, with the same requests sent: a caller who lost may get any 4xx error, a quick approval has 3 seconds instead of 10, and every decided record must say when. It also adds a requirement (asking twice for the same action is now refused), splits one case into two, and adds two more busy days.
+
+Every case keeps one ID across both graders, in [`cases.toml`](attribution/cases.toml). A case is shared only if both graders send it the same requests and ask for the same thing. A test checks that from the code: it takes every assert out of each shared case and compares what is left. Each answer was graded three times with each grader, and a case counts only when all three runs agree.
+
+| 19 shared cases | old grader | new grader |
+|---|--:|--:|
+| MiniCPM5-15B-A2.5B | 4 | 4 |
+| gpt-oss-20b | 14 | 14 |
+
+- **It was the model.** With either grader held still, gpt-oss-20b wins 10 cases and loses none (sign test p = 0.002). Most of the wins are races: 8 of the 13 cases where calls arrive together.
+- **The new grader changed no judgment** on the shared cases, for either answer. Neither answer lost a case only over the exact error code or the time limit, and both store when they decided, so the looser and stricter rules had nothing to catch. The interaction is 0.
+- **The dashboard understated the gain.** On the same cases the new model is 53 points ahead (95% interval 32 to 74, resampling cases), while the dashboard shows 34. The new grader's extra cases pull gpt-oss-20b down: it fails the split-off expired case and both new busy days.
+- **One case turns around, and it is kept apart.** Old grader: MiniCPM5 passes `test_calls_that_must_be_refused`, gpt-oss-20b fails it. New grader: both pass, only because the expired approval that gpt-oss-20b lets through moved into a case of its own. Five cases like this are shown in their own table and never enter a score.
+- **Controls.** The same gpt-oss-20b answer, graded again under another name, differs from itself in 0 cases and shows no model gain; the report refuses to call any difference between identical answers a model effect. The reference solution passes all 19 shared cases with both graders. A case that too few runs report stays visible as missing, and one whose runs disagree as unresolved. Neither counts as a fail. None came up here.
+
+**What this doesn't say:** that the grader never matters. It is two answers and one made-up grader change, and 19 cases of one task. With so few cases, one family can only show a direction: the "a server that dies" family has 2 wins and 0 losses, p = 0.5.
+
 ## Run it
 
 ```bash
@@ -98,6 +119,8 @@ python selfcheck/run.py                       # all 21 cases, about 10 minutes; 
 python selfcheck/run.py fail.file-lock        # just one
 python selfcheck/record.py                    # record every design again for the web page, about 10 minutes
 python selfcheck/own_tests.py                 # the service's own tests can't tell the designs apart
+python attribution/grade.py                   # both answers with both graders, 3 times each, about 8 minutes
+python attribution/attribute.py               # split the score change into model and grader, from the stored runs
 
 pip install harbor==0.31.0
 harbor run -p task -a oracle                  # the reference solution, should score 1
@@ -121,5 +144,6 @@ harbor run -p task -a claude-code -m <model>  # a real attempt; needs an API key
 | `task/solution/` | the reference solution |
 | `selfcheck/` | the designs that must pass and the wrong fixes that must fail |
 | `exam/` | the check that tells a real 0 from a broken run, and the results of the open models |
+| `attribution/` | a second, made-up grader, the case IDs of both, and the split of a score change into model and grader |
 | `docs/` | the web page |
 | `LEARN.md` | the ideas behind it, and questions to answer without notes |
