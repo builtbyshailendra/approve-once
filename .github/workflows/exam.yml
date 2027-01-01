@@ -20,6 +20,9 @@ on:
       hours:
         description: Hours that each attempt gets. The task itself gives one hour, for faster machines
         default: '4'
+      run:
+        description: The number of an earlier run. Its attempts are judged again, and nothing new starts
+        default: ''
 permissions:
   contents: read
 defaults:
@@ -32,6 +35,7 @@ env:
   ANSWER: 8192 # the longest answer
 jobs:
   attempt:
+    if: inputs.run == ''
     name: ${{ matrix.model.name }}, attempt ${{ matrix.attempt }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 350
@@ -93,13 +97,15 @@ jobs:
     needs: attempt
     if: always()
     runs-on: ubuntu-24.04
+    permissions: { contents: read, actions: read } # to read the files of an earlier run
     env:
       MODELS: ${{ inputs.models }}
       ATTEMPTS: ${{ inputs.attempts }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v7
-        with: { path: all, merge-multiple: true } # each one brings its own folder
+        with: { path: all, merge-multiple: true, run-id: "${{ inputs.run || github.run_id }}", github-token: "${{ github.token }}" } # each one brings its own folder
+      - run: tar cz --exclude='episode-*' --exclude='*.cast' --exclude='setup' all | base64 -w 0 # only on this branch, for now
       - run: |
           mkdir -p all
           expect=$(jq -nc --argjson m "$MODELS" --argjson a "$ATTEMPTS" '[$m[].name as $n | $a[] | [$n, .]]')
