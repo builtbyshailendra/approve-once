@@ -75,13 +75,13 @@ A grader can be wrong in two ways: it can reject a good solution or accept a bad
 
 On 31 December 2026 each of them got one attempt on GitHub's free machines: no graphics card, four hours instead of the one hour that the task gives. None passed, and none got to the end before its time was up. ([run](https://github.com/builtbyshailendra/approve-once/actions/runs/53025524827))
 
-| Model | Tests passed | What it left behind |
+| Model | The grader's tests | What it left behind |
 |---|---|---|
 | gpt-oss-20b | 15 of 21 | Approving and rejecting hold up when people click at the same moment, and every action keeps one key ([its changes](exam/results/2026-12-31/gpt-oss-20b.diff)). But it forgot the edit: a change that comes in late still gets through, and then an action runs that the approver never saw. And a request that has expired can be approved. |
 | MiniCPM5-15B-A2.5B | 6 of 21 | The code as it was. After four hours it had read everything and got the service's own tests to run. |
 | Qwen3.5-9B | 0 of 21 | A service that answers every decision with an error ([its changes](exam/results/2026-12-31/Qwen3.5-9B.diff)). It had rewritten the whole approval, with a call that the database driver doesn't have. It was looking at exactly that call when its time was up. |
 
-The broken code that they start from passes 6 of 21, because six of the tests check what already works.
+The broken code that they start from passes 6 of these 21 tests, because six of them check what already works. (The 21 cases above are something else: those are repairs, to test the grader.)
 
 **What this doesn't say:** which of the models is better. It's one attempt each, on machines where they write about two to five tokens a second. On a faster one, each of them would get further.
 
